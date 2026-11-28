@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d5vpdg5xya5m"
-path="res://.godot/imported/hand.png-2fc6dd030b469e386f4616c2a0100674.ctex"
+uid="uid://68ue7ofqtyub"
+path="res://.godot/imported/86.png-1dc11dc34fb20b6232a500b52566fbb6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/Icons/hand.png"
-dest_files=["res://.godot/imported/hand.png-2fc6dd030b469e386f4616c2a0100674.ctex"]
+source_file="res://Icons/86.png"
+dest_files=["res://.godot/imported/86.png-1dc11dc34fb20b6232a500b52566fbb6.ctex"]
 
 [params]
 

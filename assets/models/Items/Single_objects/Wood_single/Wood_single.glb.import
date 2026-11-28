@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://hjcw3qitnuta"
+uid="uid://dxn3vrpo8rrai"
 path="res://.godot/imported/Wood_single.glb-a2e3f96257ce1d133fe46c644fe3af6d.scn"
 
 [deps]
@@ -32,17 +32,6 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={
-"materials": {
-"bark1": {
-"use_external/enabled": true,
-"use_external/path": "uid://dw62bivt2t2or"
-},
-"veneer1": {
-"use_external/enabled": true,
-"use_external/path": "uid://bejgo7xmydjn"
-}
-}
-}
+_subresources={}
 gltf/naming_version=1
 gltf/embedded_image_handling=1

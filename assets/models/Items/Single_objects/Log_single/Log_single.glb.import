@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bvm87j12f6o6o"
+uid="uid://2bhfh6eytl1q"
 path="res://.godot/imported/Log_single.glb-c897bca119b9cbbeaff9eac7acd96c0c.scn"
 
 [deps]
@@ -32,17 +32,6 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={
-"materials": {
-"bark1": {
-"use_external/enabled": true,
-"use_external/path": "uid://dw62bivt2t2or"
-},
-"veneer1": {
-"use_external/enabled": true,
-"use_external/path": "uid://bejgo7xmydjn"
-}
-}
-}
+_subresources={}
 gltf/naming_version=1
 gltf/embedded_image_handling=1
