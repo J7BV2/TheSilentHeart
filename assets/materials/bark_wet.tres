@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://t4e4vr0f6lvi"]
+
+[ext_resource type="Texture2D" uid="uid://dspnm57o8wuk" path="res://assets/textures/For_objects/bark/bark_diffuse1K.jpg" id="1_v6fwn"]
+[ext_resource type="Texture2D" uid="uid://bp4m3677803a0" path="res://assets/textures/For_objects/bark/bark_normal512.jpg" id="2_btxi4"]
+
+[resource]
+albedo_color = Color(0.691184, 0.858945, 0.991458, 1)
+albedo_texture = ExtResource("1_v6fwn")
+roughness = 0.35
+normal_enabled = true
+normal_texture = ExtResource("2_btxi4")
