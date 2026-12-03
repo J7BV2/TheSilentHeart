@@ -7,6 +7,10 @@ const ITEM_PICKUP_SCENE: PackedScene = preload(
 	"res://scenes/items/ItemPickup.tscn"
 )
 
+const PAUSE_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Pause.tscn"
+)
+
 @onready var inventory: PlayerInventory = $InventoryComponent
 @onready var inventory_hud: InventoryHUD = $CanvasLayer/Inventory
 @onready var item_dropper: ItemDropper = $ItemDropper
@@ -34,20 +38,23 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 
-	# Освободить мышь
+	# Открытие меню паузы по Escape.
 	if event.is_action_pressed(&"ui_cancel"):
 
+		# Не открываем паузу поверх других окон.
 		if is_instance_valid(InterfaceManager.current_ui):
 			return
 
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		InterfaceManager.open_ui(PAUSE_SCENE)
+
 		get_viewport().set_input_as_handled()
 		return
 
+	# Если открыто другое окно, не обрабатываем ввод игрока.
 	if is_instance_valid(InterfaceManager.current_ui):
 		return
 
-	# Выбор слота
+	# Выбор слота.
 	if event.is_action_pressed(&"inventory_slot_1"):
 		inventory.select_slot(0)
 		get_viewport().set_input_as_handled()

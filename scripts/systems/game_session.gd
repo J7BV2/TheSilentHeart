@@ -9,11 +9,18 @@ const ITEM_PICKUP_SCENE: PackedScene = preload(
 	"res://scenes/items/ItemPickup.tscn"
 )
 
+const RESULTS_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Results.tscn"
+)
+
+const REQUIRED_FIRE_MINUTES: int = 10 * 60
+
 @onready var player: CharacterBody3D = $Player
 @onready var level_container: Node3D = $LevelContainer
+@onready var time_manager: TimeManager = $TimeManager
 
 var current_level: GameLevel
-
+var result_shown: bool = false
 
 func _ready() -> void:
 
@@ -25,9 +32,15 @@ func _ready() -> void:
 	FireplaceState.reset_for_new_game()
 
 	# Подключаем игровое время.
-	var time_manager := $TimeManager as TimeManager
-
 	FireplaceState.bind_time_manager(time_manager)
+
+	# Следим за достижением 20:00.
+	if not time_manager.day_finished.is_connected(
+		_on_day_finished
+	):
+		time_manager.day_finished.connect(
+			_on_day_finished
+		)
 
 	# Сбрасываем здоровье.
 	player.health_component.reset_for_new_game()
@@ -45,11 +58,7 @@ func _ready() -> void:
 
 func _on_player_died() -> void:
 
-	$TimeManager.is_running = false
-
-	player.set_physics_process(false)
-
-	print("GAME OVER")
+	_show_results(false)
 
 
 func change_location(
@@ -151,4 +160,68 @@ func _restore_dropped_items(level: GameLevel) -> void:
 			pickup.unique_instance_id,
 			" в локации: ",
 			level.level_id
+		)
+
+
+func _on_day_finished() -> void:
+
+	# Проверяем оставшееся время горения печи.
+	var has_enough_fire := (
+		FireplaceState.is_burning
+		and FireplaceState.remaining_burn_minutes
+		>= REQUIRED_FIRE_MINUTES
+	)
+
+	if has_enough_fire:
+
+		_show_results(true)
+
+	else:
+
+		_show_results(false)
+
+
+func _show_results(won: bool) -> void:
+
+	if result_shown:
+		return
+
+	result_shown = true
+
+	print("[GameSession] Завершение игры. Победа: ", won)
+
+	# Останавливаем время.
+	time_manager.is_running = false
+
+	# Останавливаем игрока.
+	player.velocity = Vector3.ZERO
+	player.set_physics_process(false)
+
+	# Открываем результаты после завершения
+	# текущей обработки игровой логики.
+	call_deferred("_open_results_ui", won)
+
+
+func _open_results_ui(won: bool) -> void:
+
+	print("[GameSession] Открываем Results")
+
+	# Закрываем предыдущее окно.
+	if is_instance_valid(InterfaceManager.current_ui):
+
+		InterfaceManager.close_ui()
+
+	# Открываем результаты.
+	InterfaceManager.open_ui(
+		RESULTS_SCENE,
+		{
+			"won": won
+		}
+	)
+
+	# Проверяем, создался ли интерфейс.
+	if not is_instance_valid(InterfaceManager.current_ui):
+
+		push_error(
+			"[GameSession] Не удалось открыть Results!"
 		)

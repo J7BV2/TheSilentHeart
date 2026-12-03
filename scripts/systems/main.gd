@@ -24,8 +24,18 @@ func _show_scene(scene: PackedScene) -> void:
 
 
 func show_main_menu() -> void:
+
+	# Показываем курсор в главном меню.
+	if not DisplayServer.is_touchscreen_available():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	_show_scene(MAIN_MENU)
 
 
 func start_game() -> void:
+
+	# Захватываем мышь для игрового процесса.
+	if not DisplayServer.is_touchscreen_available():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 	_show_scene(GAME_SESSION)

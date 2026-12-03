@@ -1,6 +1,9 @@
 res://default_env.tres
-res://scenes/main/Main.tscn
+res://scenes/ui/menu/Results.tscn
 res://shaders/ui/bed_blur.gdshader
+res://scripts/ui/common/results_ui.gd
+res://scripts/systems/game_session.gd
+res://scenes/main/Main.tscn
 res://scenes/main/Main_Menu.tscn
 res://scenes/player/Player.tscn
 res://scenes/game/Game_Session.tscn
@@ -19,4 +22,6 @@ res://scenes/ui/interactables/AxeGrinder.tscn
 res://scenes/ui/menu/Pause.tscn
 res://scenes/ui/interactables/ActionBlack.tscn
 res://scenes/ui/player/Hint.tscn
-res://scenes/ui/menu/Results.tscn
+res://scripts/systems/main.gd
+res://scripts/ui/common/pause_ui.gd
+res://scripts/player/Player.gd
