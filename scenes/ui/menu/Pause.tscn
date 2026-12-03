@@ -1,0 +1,104 @@
+[gd_scene load_steps=18 format=3 uid="uid://c8cqcbgwoyi8b"]
+
+[ext_resource type="Texture2D" uid="uid://bpwhncv6ytbgy" path="res://assets/ui/menu/Pause/Label.png" id="2_48rqd"]
+[ext_resource type="Texture2D" uid="uid://p72sogf3j6si" path="res://assets/ui/interactables/bed/confirm_buttonFocus.png" id="2_viuvj"]
+[ext_resource type="Texture2D" uid="uid://n1fhc4aoc2f1" path="res://assets/ui/interactables/bed/confirm_buttonPressed.png" id="3_j4j8f"]
+[ext_resource type="Texture2D" uid="uid://c4164cebcnymr" path="res://assets/ui/interactables/chopping_log/confirm_buttonFocus.png" id="4_b8mbx"]
+[ext_resource type="Texture2D" uid="uid://crujbkmn7sts8" path="res://assets/ui/interactables/bed/confirmbutton.png" id="4_wwby5"]
+[ext_resource type="Texture2D" uid="uid://cvmekjb1t18vf" path="res://assets/ui/interactables/chopping_log/confirm_buttonPressed.png" id="5_xn80v"]
+[ext_resource type="Texture2D" uid="uid://r1c7h1x1t55m" path="res://assets/ui/interactables/chopping_log/confirm_buttonNormal.png" id="6_lkgvd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7esce"]
+texture = ExtResource("2_48rqd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wvdc"]
+texture = ExtResource("4_b8mbx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n6xy7"]
+texture = ExtResource("5_xn80v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jqit3"]
+texture = ExtResource("6_lkgvd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xdrjm"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_48rqd"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mceoh"]
+texture = ExtResource("4_wwby5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1a4rh"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8o22i"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wk17l"]
+texture = ExtResource("4_wwby5")
+
+[node name="Pause" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="MainLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = -341.0
+offset_right = 897.0
+offset_bottom = -270.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7esce")
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 505.0
+offset_top = -123.0
+offset_right = 896.0
+offset_bottom = -51.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/hover = SubResource("StyleBoxTexture_0wvdc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6xy7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_jqit3")
+text = "Подтвердить"
+
+[node name="Settings" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 505.0
+offset_top = -17.0
+offset_right = 896.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/hover = SubResource("StyleBoxTexture_xdrjm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_48rqd")
+theme_override_styles/normal = SubResource("StyleBoxTexture_mceoh")
+text = "Настройки"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 1
+offset_left = 505.0
+offset_top = 85.0
+offset_right = 896.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/hover = SubResource("StyleBoxTexture_1a4rh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8o22i")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wk17l")
+text = "Выход"

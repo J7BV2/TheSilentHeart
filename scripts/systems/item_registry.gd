@@ -46,7 +46,8 @@ func mark_dropped(
 	level_id: StringName,
 	item_data: ItemData,
 	level_transform: Transform3D,
-	visual_transform: Transform3D
+	visual_transform: Transform3D,
+	current_durability: float
 ) -> void:
 
 	if unique_id == &"":
@@ -57,6 +58,7 @@ func mark_dropped(
 	dropped_items[unique_id] = {
 		"level_id": level_id,
 		"item_data": item_data,
+		"current_durability": current_durability,
 		"level_transform": level_transform,
 		"visual_transform": visual_transform
 	}
@@ -76,7 +78,8 @@ func get_dropped_items_for_level(level_id: StringName) -> Array:
 				"unique_id": unique_id,
 				"item_data": state["item_data"],
 				"level_transform": state["level_transform"],
-				"visual_transform": state["visual_transform"]
+				"visual_transform": state["visual_transform"],
+				"current_durability": state.get("current_durability", -1.0),
 			})
 
 	return result

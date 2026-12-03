@@ -3,6 +3,17 @@ extends Control
 
 signal drop_requested
 
+@onready var first_durability_bar: TextureProgressBar = \
+	$CenterContainer/Window/FirstCellButton/DurabilityCell1
+
+@onready var second_durability_bar: TextureProgressBar = \
+	$CenterContainer/Window/SecondCellButton/DurabilityCell2
+
+@onready var third_durability_bar: TextureProgressBar = \
+	$CenterContainer/Window/ThirdCellButton/DurabilityCell3
+
+var durability_bars: Array[TextureProgressBar] = []
+
 @onready var first_button: Button = $CenterContainer/Window/FirstCellButton
 @onready var second_button: Button = $CenterContainer/Window/SecondCellButton
 @onready var third_button: Button = $CenterContainer/Window/ThirdCellButton
@@ -23,6 +34,15 @@ func _ready() -> void:
 
 	drop_button.pressed.connect(_on_drop_pressed)
 	
+	durability_bars = [
+	first_durability_bar,
+	second_durability_bar,
+	third_durability_bar
+	]
+
+	for bar in durability_bars:
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
 	# Настройка отображения иконок предметов
 	for button in slot_buttons:
 		button.expand_icon = false
@@ -42,18 +62,38 @@ func setup(value: PlayerInventory) -> void:
 
 
 func refresh() -> void:
+
 	if inventory == null:
 		return
 
 	for i in range(3):
-		var item := inventory.slots[i]
 
-		if item != null:
+		var instance := inventory.slots[i]
+		var bar := durability_bars[i]
+
+		if instance != null:
+
+			var item := instance.item_data
+
 			slot_buttons[i].icon = item.icon
 			slot_buttons[i].tooltip_text = item.display_name
+
+			# Отображаем прочность только у нужных предметов.
+			if item.has_durability:
+
+				bar.max_value = item.max_durability
+				bar.value = instance.current_durability
+				bar.visible = true
+
+			else:
+				bar.visible = false
+
 		else:
+
 			slot_buttons[i].icon = null
 			slot_buttons[i].tooltip_text = ""
+
+			bar.visible = false
 
 		if i == inventory.selected_slot:
 			slot_buttons[i].modulate = Color.WHITE

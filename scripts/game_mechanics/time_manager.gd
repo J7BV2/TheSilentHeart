@@ -106,3 +106,27 @@ func advance_minutes(amount: int) -> int:
 		day_finished.emit()
 
 	return advanced
+
+
+static func format_duration(total_minutes: int) -> String:
+
+	total_minutes = maxi(total_minutes, 0)
+
+	var hours := floori(
+		float(total_minutes) / 60.0
+	)
+
+	var minutes := total_minutes % 60
+
+	if hours > 0 and minutes > 0:
+
+		return "%d ч. %d мин." % [
+			hours,
+			minutes
+		]
+
+	if hours > 0:
+
+		return "%d ч." % hours
+
+	return "%d мин." % minutes

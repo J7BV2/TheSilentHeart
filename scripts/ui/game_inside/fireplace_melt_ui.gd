@@ -76,6 +76,8 @@ const IGNITER_OPTIONS = [
 @onready var chance_label: Label = \
 	$CenterContainer/Window/ChanceLabel
 
+@onready var melt_time_label: Label = \
+	$CenterContainer/Window/MeltTimeLabel
 
 # Инвентарь игрока.
 var inventory: PlayerInventory = null
@@ -437,10 +439,22 @@ func _refresh_ui() -> void:
 
 	confirm_button.disabled = chance < 0
 
+	var ignition_minutes := _get_ignition_time_cost()
+
+	if ignition_minutes > 0:
+
+		melt_time_label.text = "Время: %s" % (
+			TimeManager.format_duration(ignition_minutes)
+		)
+
+	else:
+
+		melt_time_label.text = ""
 
 # --------------------------------------------------
 # ПОДТВЕРЖДЕНИЕ
 # --------------------------------------------------
+
 
 func _on_confirm_pressed() -> void:
 
@@ -460,28 +474,42 @@ func _on_confirm_pressed() -> void:
 	var igniter_id: StringName = igniter.item_id
 	var fuel_id: StringName = selected_fuel_id
 
-	# Определяем игровой расход времени.
-	var time_cost := 20 if igniter_id == &"matches" else 30
+	# Проверяем наличие воспламенителя.
+	if not inventory.has_item(igniter_id):
+		_refresh_ui()
+		return
 
-	# Определяем результат попытки.
-	var ignition_success := randf_range(0.0, 100.0) < float(chance)
+	# Проверяем наличие топлива.
+	if not inventory.has_item(fuel_id):
+		_refresh_ui()
+		return
+
+	# Определяем расход игрового времени.
+	var time_cost := _get_ignition_time_cost()
+
+	# Определяем результат розжига.
+	var ignition_success := (
+		randf_range(0.0, 100.0) < float(chance)
+	)
 
 	# Формируем список расходуемых предметов.
 	var items_to_consume: Array[StringName] = [
 		fuel_id
 	]
 
-	# Спички расходуются.
-	# Трут остаётся в инвентаре.
-	if igniter_id == &"matches":
-
-		items_to_consume.append(&"matches")
-
-	# Проверяем и удаляем предметы.
+	# Удаляем топливо ОДИН раз.
 	if not inventory.consume_items_by_id(items_to_consume):
-
 		_refresh_ui()
 		return
+
+	# Уменьшаем прочность спичек.
+	if igniter_id == &"matches":
+
+		if not inventory.apply_item_wear(&"matches"):
+
+			push_error(
+				"Не удалось уменьшить прочность спичек!"
+			)
 
 	# Подготавливаем универсальное действие.
 	var action_payload := {
@@ -501,6 +529,19 @@ func _on_confirm_pressed() -> void:
 		ACTION_SCENE,
 		action_payload
 	)
+
+
+func _get_ignition_time_cost() -> int:
+
+	var igniter := _get_selected_igniter()
+
+	if igniter == null:
+		return 0
+
+	if igniter.item_id == &"matches":
+		return 20
+
+	return 30
 
 
 func _on_cancel_pressed() -> void:

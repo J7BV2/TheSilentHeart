@@ -315,7 +315,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0707397, 0.0379639, -0.226
 shape = SubResource("BoxShape3D_tq0kw")
 
 [node name="Exit_button2" parent="Buttons 3D" instance=ExtResource("8_2erfd")]
-transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.254, 8.50074, -3.35439)
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.254, 8.50074, -3.33107)
 
 [node name="Exit_button" parent="Buttons 3D/Exit_button2" index="0"]
 transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, 0.135786, 0, 0)

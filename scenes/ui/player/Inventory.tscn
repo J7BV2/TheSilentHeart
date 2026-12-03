@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://bcpsnmg26xvw8"]
+[gd_scene load_steps=15 format=3 uid="uid://bcpsnmg26xvw8"]
 
 [ext_resource type="Script" uid="uid://pw6ap41shyaw" path="res://scripts/player/components/inventory_hud.gd" id="1_b85xg"]
 [ext_resource type="Texture2D" uid="uid://cdbsxihuvx0t" path="res://assets/ui/player/interface/UI_buttonInventoryPressed.png" id="2_uy54t"]
 [ext_resource type="Texture2D" uid="uid://krlktpjdnj0o" path="res://assets/ui/player/interface/UI_buttonInventoryNormal.png" id="3_2vmut"]
 [ext_resource type="Texture2D" uid="uid://c8n2rxc534d6f" path="res://assets/ui/player/interface/UI_dropbuttonPressed.png" id="3_b85xg"]
+[ext_resource type="Texture2D" uid="uid://shcl5glmf0nx" path="res://assets/ui/player/interface/Item_Durability.png" id="4_vvlde"]
 [ext_resource type="Texture2D" uid="uid://blm7wx5eycwpt" path="res://assets/ui/player/interface/UI_dropbuttonNormal.png" id="4_x7s5u"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b85xg"]
@@ -65,6 +66,18 @@ offset_bottom = 219.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_b85xg")
 theme_override_styles/normal = SubResource("StyleBoxTexture_x7s5u")
 
+[node name="DurabilityCell1" type="TextureProgressBar" parent="CenterContainer/Window/FirstCellButton"]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 173.0
+offset_right = 183.0
+offset_bottom = 206.0
+value = 100.0
+texture_under = ExtResource("4_vvlde")
+texture_progress = ExtResource("4_vvlde")
+tint_under = Color(0.392157, 0.392157, 0.392157, 1)
+
 [node name="SecondCellButton" type="Button" parent="CenterContainer/Window"]
 layout_mode = 0
 offset_left = -135.0
@@ -74,6 +87,18 @@ offset_bottom = 215.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vvlde")
 theme_override_styles/normal = SubResource("StyleBoxTexture_t5caj")
 
+[node name="DurabilityCell2" type="TextureProgressBar" parent="CenterContainer/Window/SecondCellButton"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = 173.0
+offset_right = 185.0
+offset_bottom = 213.0
+value = 100.0
+texture_under = ExtResource("4_vvlde")
+texture_progress = ExtResource("4_vvlde")
+tint_under = Color(0.392157, 0.392157, 0.392157, 1)
+
 [node name="ThirdCellButton" type="Button" parent="CenterContainer/Window"]
 layout_mode = 0
 offset_left = 133.0
@@ -82,6 +107,18 @@ offset_right = 352.0
 offset_bottom = 216.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_mtm2w")
 theme_override_styles/normal = SubResource("StyleBoxTexture_c28lc")
+
+[node name="DurabilityCell3" type="TextureProgressBar" parent="CenterContainer/Window/ThirdCellButton"]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 173.0
+offset_right = 183.0
+offset_bottom = 213.0
+value = 100.0
+texture_under = ExtResource("4_vvlde")
+texture_progress = ExtResource("4_vvlde")
+tint_under = Color(0.392157, 0.392157, 0.392157, 1)
 
 [node name="DropButton" type="Button" parent="CenterContainer/Window"]
 visible = false
@@ -104,9 +141,9 @@ text = "G"
 
 [node name="CellNumber" type="Label" parent="CenterContainer/Window"]
 layout_mode = 0
-offset_left = -392.0
-offset_top = 166.0
-offset_right = 345.0
-offset_bottom = 215.0
+offset_left = -375.0
+offset_top = 157.0
+offset_right = 362.0
+offset_bottom = 206.0
 theme_override_font_sizes/font_size = 35
-text = "                  1                            2                           3"
+text = "                  1                           2                           3"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://du47kgra6lxgy"]
+[gd_scene load_steps=42 format=3 uid="uid://du47kgra6lxgy"]
 
 [ext_resource type="Script" uid="uid://cskm1xp5wvih6" path="res://scripts/systems/game_level.gd" id="1_12krm"]
 [ext_resource type="Environment" uid="uid://dt66w20wbkija" path="res://resoursces/Test_Environment/new_environment.tres" id="1_j54u8"]
@@ -20,8 +20,10 @@
 [ext_resource type="Material" uid="uid://cefw77ryu5lpc" path="res://assets/materials/tree_atlas.tres" id="15_sifkl"]
 [ext_resource type="Script" uid="uid://car4cwmfgf4bb" path="res://scripts/interactables/Game_Outside/chopping_log.gd" id="16_46t1j"]
 [ext_resource type="Script" uid="uid://bjo0k4lhg16jf" path="res://scripts/interactables/Game_Outside/woodshed.gd" id="17_sifkl"]
+[ext_resource type="PackedScene" uid="uid://bdr4cvgdpe8ov" path="res://assets/models/Buttons/Go_for_resourses_sign.glb" id="18_phcn2"]
 [ext_resource type="Resource" uid="uid://csmsh1rrj3ek5" path="res://resoursces/items/log.tres" id="19_s5gnc"]
 [ext_resource type="Script" uid="uid://chha8s8qlp1wj" path="res://scripts/items/item_spawn_point.gd" id="22_3bag7"]
+[ext_resource type="Script" uid="uid://6a1pbaahq2q7" path="res://scripts/interactables/Game_Outside/Sign.gd" id="23_ktk5y"]
 [ext_resource type="Resource" uid="uid://d3nw245tubc34" path="res://resoursces/items/tinder.tres" id="23_phcn2"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e7b0"]
@@ -80,6 +82,9 @@ radius = 0.560547
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrap4"]
 size = Vector3(1.67395, 1.56769, 0.765808)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_phcn2"]
+size = Vector3(0.913574, 3.91641, 2.87405)
 
 [node name="Game_Outside" type="Node3D"]
 script = ExtResource("1_12krm")
@@ -322,6 +327,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0137967, 2.84164, -12.0213
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.849735, 5.56277, 0.4995)
 shape = SubResource("BoxShape3D_xnflh")
 
+[node name="Sign" type="Node3D" parent="World"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.41505, 8.93169, 7.88194)
+visible = false
+
+[node name="Go_for_resourses_sign" parent="World/Sign" instance=ExtResource("18_phcn2")]
+
 [node name="Interactables" type="Node3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.80867, 7.47144, -2.33178)
 
@@ -353,6 +364,14 @@ removal_order = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Woodshed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024353, 0.27829, 0.501007)
 shape = SubResource("BoxShape3D_xrap4")
+
+[node name="Sign" type="Area3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1065, 0, -7.15256e-07)
+script = ExtResource("23_ktk5y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Sign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0432129, 0.0876007, 0.406784)
+shape = SubResource("BoxShape3D_phcn2")
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 

@@ -24,6 +24,11 @@ const ACTION_SCENE: PackedScene = preload(
 @onready var prompt_label: Label = \
 	$CenterContainer/Window/LabelPromt
 
+const BASE_CHOP_MINUTES: int = 20
+const BASE_CHOP_SECONDS: float = 10.0
+
+@onready var time_label: Label = \
+	$CenterContainer/Window/TimeLabel
 
 var inventory: PlayerInventory
 
@@ -109,6 +114,18 @@ func _refresh_state() -> void:
 		missing.append("ресурс дров")
 
 	var can_chop := missing.is_empty()
+	
+	if can_chop:
+
+		time_label.text = "Время: %s" % (
+			TimeManager.format_duration(
+				_get_chop_time_minutes()
+			)
+		)
+
+	else:
+
+		time_label.text = ""
 
 	# Первое состояние: всё имеется.
 	if can_chop:
@@ -140,8 +157,25 @@ func _on_confirm_pressed() -> void:
 		_refresh_state()
 		return
 
+	var axe := inventory.get_item_instance(&"axe")
+
+	if axe == null:
+		_refresh_state()
+		return
+
+	# Запоминаем эффективность до износа.
+	var efficiency := axe.get_work_efficiency()
+
+	# Рассчитываем время рубки.
+	var minutes_to_advance := ceili(
+		float(BASE_CHOP_MINUTES) / efficiency
+	)
+
+	var action_duration := (
+		BASE_CHOP_SECONDS / efficiency
+	)
+
 	# Заменяем полено дровами.
-	# Топор остаётся в инвентаре.
 	if not inventory.replace_one_item(
 		&"log",
 		CHOPPED_LOG_DATA
@@ -149,16 +183,17 @@ func _on_confirm_pressed() -> void:
 		_refresh_state()
 		return
 
-	# Закрываем окно подготовки.
+	# Топор теряет прочность после рубки.
+	inventory.apply_item_wear(&"axe")
+
 	InterfaceManager.close_ui()
 
-	# Открываем универсальное окно действия.
 	InterfaceManager.open_ui(
 		ACTION_SCENE,
 		{
 			"text": "Рубка",
-			"duration": 10.0,
-			"minutes_to_advance": 20
+			"duration": action_duration,
+			"minutes_to_advance": minutes_to_advance
 		}
 	)
 
@@ -167,3 +202,32 @@ func _on_confirm_pressed() -> void:
 func _on_cancel_pressed() -> void:
 
 	InterfaceManager.close_ui()
+
+
+func _get_chop_efficiency() -> float:
+
+	var axe := inventory.get_item_instance(&"axe")
+
+	if axe == null:
+		return 1.0
+
+	return maxf(
+		axe.get_work_efficiency(),
+		0.05
+	)
+
+
+func _get_chop_time_minutes() -> int:
+
+	var efficiency := _get_chop_efficiency()
+
+	return ceili(
+		float(BASE_CHOP_MINUTES) / efficiency
+	)
+
+
+func _get_chop_duration_seconds() -> float:
+
+	var efficiency := _get_chop_efficiency()
+
+	return BASE_CHOP_SECONDS / efficiency

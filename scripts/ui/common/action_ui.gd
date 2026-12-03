@@ -13,6 +13,10 @@ var action_started: bool = false
 @onready var action_label: Label = \
 	$CenterContainer/Window/Label
 
+@onready var time_label: Label = \
+	$CenterContainer/Window/TimeLabel
+
+var completion_callback: Callable = Callable()
 
 func _ready() -> void:
 
@@ -21,6 +25,7 @@ func _ready() -> void:
 
 	action_label.text = action_text
 
+	time_label.text = ""
 
 # Получаем параметры действия.
 func setup(payload: Variant) -> void:
@@ -40,6 +45,17 @@ func setup(payload: Variant) -> void:
 			int(payload.get("minutes_to_advance", 0)),
 			0
 		)
+
+		if minutes_to_advance > 0:
+
+			time_label.text = "Затрачено: %s" % (
+				TimeManager.format_duration(
+					minutes_to_advance
+				)
+			)
+		else:
+			time_label.text = ""
+
 		start_fire_after_action = bool(
 			payload.get("start_fire_after_action", false)
 		)
@@ -48,7 +64,15 @@ func setup(payload: Variant) -> void:
 			int(payload.get("fire_duration_minutes", 40)),
 			1
 		)
-		
+
+		var callback_value: Variant = payload.get(
+			"on_completed",
+			Callable()
+		)
+
+		if callback_value is Callable:
+			completion_callback = callback_value
+
 	action_label.text = action_text
 
 	_start_action()
@@ -111,19 +135,21 @@ func _start_action() -> void:
 				minutes_to_advance
 			)
 
-		# Если попытка розжига оказалась успешной,
-		# включаем постоянное состояние печи.
-		if start_fire_after_action:
-
-			FireplaceState.start_fire(
-				fire_duration_minutes
-			)
-
 		else:
 
 			push_warning(
 				"Action: TimeManager не найден!"
 			)
+
+
+	if start_fire_after_action:
+
+		FireplaceState.start_fire(
+			fire_duration_minutes
+		)
+
+	if completion_callback.is_valid():
+		completion_callback.call()
 
 	# Останавливаем анимацию.
 	blink_tween.kill()

@@ -120,6 +120,7 @@ func _restore_dropped_items(level: GameLevel) -> void:
 
 		var data := item_state["item_data"] as ItemData
 
+
 		if data == null:
 			continue
 
@@ -130,6 +131,9 @@ func _restore_dropped_items(level: GameLevel) -> void:
 
 		pickup.item_data = data
 		pickup.unique_instance_id = item_state["unique_id"]
+		pickup.current_durability = float(
+			item_state.get("current_durability", -1.0)
+		)
 
 		# Добавляем предмет в нужную локацию.
 		level.add_child(pickup)

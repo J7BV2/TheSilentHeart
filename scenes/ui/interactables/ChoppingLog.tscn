@@ -109,3 +109,13 @@ offset_bottom = 248.0
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -228.0
+offset_top = 385.0
+offset_right = 239.0
+offset_bottom = 458.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

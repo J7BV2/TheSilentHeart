@@ -10,6 +10,7 @@ const INSPECTION_SCENE: PackedScene = preload(
 
 @onready var visual_root: Node3D = $VisualRoot
 
+@export var current_durability: float = -1.0
 
 func _ready() -> void:
 	if item_data == null:
@@ -58,7 +59,11 @@ func interact(actor: Node) -> void:
 	if inventory == null:
 		return
 
-	if not inventory.add_item(item_data, unique_instance_id):
+	if not inventory.add_item(
+		item_data,
+		unique_instance_id,
+		current_durability
+	):
 		return
 
 	ItemRegistry.mark_collected(unique_instance_id)
@@ -67,17 +72,25 @@ func interact(actor: Node) -> void:
 
 	InterfaceManager.open_ui(INSPECTION_SCENE, item_data)
 
-# Устанавливаем положение выброшенного предмета
-func set_dropped_pose(floor_position: Vector3, player_yaw: float) -> void:
 
-	# Ставим предмет на найденную поверхность
+# Устанавливаем положение выброшенного предмета
+func set_dropped_pose(
+	floor_position: Vector3,
+	player_yaw: float
+) -> void:
+
+	# Устанавливаем положение предмета.
 	global_position = floor_position
 
-	# Сохраняем направление игрока
-	global_rotation = Vector3(0.0, player_yaw, 0.0)
+	# Поворачиваем только корневой объект
+	# вокруг вертикальной оси.
+	global_rotation = Vector3(
+		0.0,
+		player_yaw,
+		0.0
+	)
 
-	# Укладываем визуальную модель на бок
-	visual_root.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+
 func _get_level_item_scale() -> float:
 
 	# Ищем родительскую локацию.

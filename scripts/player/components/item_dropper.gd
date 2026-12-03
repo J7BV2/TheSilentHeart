@@ -20,13 +20,16 @@ func drop_selected_item() -> void:
 
 	var data := item_info["item_data"] as ItemData
 	var unique_id := StringName(item_info["unique_id"])
+	var current_durability := float(
+		item_info.get("current_durability", -1.0)
+	)
 
 	var session := get_tree().get_first_node_in_group(
 		"game_session"
 	) as GameSession
 
 	if session == null or session.current_level == null:
-		inventory.add_item(data, unique_id)
+		inventory.add_item(data, unique_id, current_durability)
 		return
 
 	var forward := -player.global_transform.basis.z
@@ -38,29 +41,27 @@ func drop_selected_item() -> void:
 	var drop_position := find_drop_position(candidate)
 
 	if drop_position == Vector3.INF:
-		inventory.add_item(data, unique_id)
+		inventory.add_item(data, unique_id, current_durability)
 		return
 
 	var pickup := ITEM_PICKUP_SCENE.instantiate() as WorldItemPickup
 
 	if pickup == null:
-		inventory.add_item(data, unique_id)
+		inventory.add_item(data, unique_id, current_durability)
 		return
+
 
 	pickup.item_data = data
 	pickup.unique_instance_id = unique_id
+	pickup.current_durability = current_durability
 
 	session.current_level.add_child(pickup)
 
-	pickup.global_position = drop_position
-	pickup.global_rotation = Vector3(
-		0.0,
-		player.global_rotation.y,
-		0.0
+	pickup.set_dropped_pose(
+		drop_position,
+		player.global_rotation.y
 	)
 
-	# Поворачиваем только визуальную модель.
-	pickup.get_node("VisualRoot").rotation_degrees.x = 90.0
 
 	# Запоминаем уникальный ID даже для обычных предметов.
 	if unique_id == &"":
@@ -84,7 +85,8 @@ func drop_selected_item() -> void:
 		session.current_level.level_id,
 		data,
 		level_transform,
-		visual_root.transform
+		visual_root.transform,
+		current_durability
 	)
 
 
