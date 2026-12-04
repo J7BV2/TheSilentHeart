@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1uqe8ovhtdkp"
 path.s3tc="res://.godot/imported/metal_atlas_normal1K.png-972b3e1ce2a60170485c43f6b7cfa27a.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_atlas_normal1K.png-972b3e1ce2a60170485c43f6b7cfa27a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/For_objects/metal_atlas/metal_atlas_normal1K.png"
-dest_files=["res://.godot/imported/metal_atlas_normal1K.png-972b3e1ce2a60170485c43f6b7cfa27a.s3tc.ctex"]
+dest_files=["res://.godot/imported/metal_atlas_normal1K.png-972b3e1ce2a60170485c43f6b7cfa27a.s3tc.ctex", "res://.godot/imported/metal_atlas_normal1K.png-972b3e1ce2a60170485c43f6b7cfa27a.etc2.ctex"]
 
 [params]
 

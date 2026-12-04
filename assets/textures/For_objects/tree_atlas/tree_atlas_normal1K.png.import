@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpj7swjnwxp7u"
 path.s3tc="res://.godot/imported/tree_atlas_normal1K.png-ddf0413555c4fb54091399af2835eeb3.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_atlas_normal1K.png-ddf0413555c4fb54091399af2835eeb3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/For_objects/tree_atlas/tree_atlas_normal1K.png"
-dest_files=["res://.godot/imported/tree_atlas_normal1K.png-ddf0413555c4fb54091399af2835eeb3.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_atlas_normal1K.png-ddf0413555c4fb54091399af2835eeb3.s3tc.ctex", "res://.godot/imported/tree_atlas_normal1K.png-ddf0413555c4fb54091399af2835eeb3.etc2.ctex"]
 
 [params]
 
