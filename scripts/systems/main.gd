@@ -10,17 +10,34 @@ const GAME_SESSION: PackedScene = preload(
 
 @onready var scene_container: Node = $SceneContainer
 
+var is_mobile_platform := false
+
 
 func _ready() -> void:
+
+	is_mobile_platform = (
+		OS.has_feature("mobile")
+		or OS.has_feature("web_android")
+		or OS.has_feature("web_ios")
+	)
+
 	show_main_menu()
 
 
 func _show_scene(scene: PackedScene) -> void:
+
 	for child in scene_container.get_children():
 		scene_container.remove_child(child)
 		child.queue_free()
 
-	scene_container.add_child(scene.instantiate())
+	var instance := scene.instantiate()
+
+	# Передаём информацию об устройстве
+	# в игровую сессию.
+	if instance is GameSession:
+		(instance as GameSession).mobile_controls_enabled = is_mobile_platform
+
+	scene_container.add_child(instance)
 
 
 func show_main_menu() -> void:

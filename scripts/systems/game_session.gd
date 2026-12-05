@@ -21,6 +21,7 @@ const REQUIRED_FIRE_MINUTES: int = 10 * 60
 
 var current_level: GameLevel
 var result_shown: bool = false
+var mobile_controls_enabled: bool = false
 
 func _ready() -> void:
 
@@ -34,6 +35,9 @@ func _ready() -> void:
 	# Подключаем игровое время.
 	FireplaceState.bind_time_manager(time_manager)
 
+	if mobile_controls_enabled:
+		player.call("enable_mobile_controls")
+	
 	# Следим за достижением 20:00.
 	if not time_manager.day_finished.is_connected(
 		_on_day_finished

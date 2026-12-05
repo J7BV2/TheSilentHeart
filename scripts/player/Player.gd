@@ -11,12 +11,18 @@ const PAUSE_SCENE: PackedScene = preload(
 	"res://scenes/ui/menu/Pause.tscn"
 )
 
+const MOBILE_OVERLAY_SCENE: PackedScene = preload(
+	"res://scenes/ui/player/MobileOverlay.tscn"
+)
+
 @onready var inventory: PlayerInventory = $InventoryComponent
 @onready var inventory_hud: InventoryHUD = $CanvasLayer/Inventory
 @onready var item_dropper: ItemDropper = $ItemDropper
 
 @onready var health_component: PlayerHealth = $HealthComponent
 @onready var health_points: Control = $CanvasLayer/HealthPoints
+
+var mobile_overlay: MobileOverlay
 
 func _ready() -> void:
 
@@ -41,11 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Открытие меню паузы по Escape.
 	if event.is_action_pressed(&"ui_cancel"):
 
-		# Не открываем паузу поверх других окон.
-		if is_instance_valid(InterfaceManager.current_ui):
-			return
-
-		InterfaceManager.open_ui(PAUSE_SCENE)
+		_open_pause_menu()
 
 		get_viewport().set_input_as_handled()
 		return
@@ -70,17 +72,67 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	# Выброс предмета
+	# Выброс предмета.
 	if event.is_action_pressed(&"drop_item"):
 		item_dropper.drop_selected_item()
 		get_viewport().set_input_as_handled()
 		return
 
-	# Взаимодействие
+	# Взаимодействие.
 	if event.is_action_pressed(&"interact"):
+
+		# На телефоне взаимодействие только через кнопку интерфейса.
+		if movement_controller.mobile_input_enabled:
+			return
 
 		if interactor.try_interact(self):
 			get_viewport().set_input_as_handled()
 
 		elif not DisplayServer.is_touchscreen_available():
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func enable_mobile_controls() -> void:
+
+	if is_instance_valid(mobile_overlay):
+		return
+
+	# Переключаем контроллер передвижения
+	# на мобильный ввод.
+	movement_controller.mobile_input_enabled = true
+
+	# Создаём мобильный интерфейс.
+	mobile_overlay = MOBILE_OVERLAY_SCENE.instantiate()
+
+	$CanvasLayer.add_child(mobile_overlay)
+
+	# Подключаем джойстик.
+	mobile_overlay.move_vector_changed.connect(
+		movement_controller.set_mobile_input
+	)
+
+	# Подключаем паузу.
+	mobile_overlay.pause_pressed.connect(
+		_open_pause_menu
+	)
+
+	# Подключаем взаимодействие.
+	mobile_overlay.interact_pressed.connect(
+		_on_mobile_interact_pressed
+	)
+
+
+func _open_pause_menu() -> void:
+
+	if is_instance_valid(InterfaceManager.current_ui):
+		return
+
+	InterfaceManager.open_ui(PAUSE_SCENE)
+
+
+func _on_mobile_interact_pressed() -> void:
+
+	if is_instance_valid(InterfaceManager.current_ui):
+		return
+
+	interactor.try_interact(self)

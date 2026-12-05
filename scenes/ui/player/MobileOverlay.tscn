@@ -1,0 +1,74 @@
+[gd_scene load_steps=12 format=3 uid="uid://bvr3wwnlidi2n"]
+
+[ext_resource type="Texture2D" uid="uid://df7msx3al4n0b" path="res://assets/ui/player/movement/Joy.png" id="1_68tce"]
+[ext_resource type="Script" uid="uid://ba3g0gupl7lw" path="res://scripts/ui/player/mobile_overlay_ui.gd" id="1_e2wkv"]
+[ext_resource type="Texture2D" uid="uid://brdxhf15sw3bf" path="res://assets/ui/player/movement/Joy_Touch.png" id="2_4s211"]
+[ext_resource type="Texture2D" uid="uid://barlnuqm172sn" path="res://assets/ui/player/movement/PauseButtonPressed.png" id="3_2lk35"]
+[ext_resource type="Texture2D" uid="uid://kosg4riqr455" path="res://assets/ui/player/movement/PauseButton.png" id="4_e2wkv"]
+[ext_resource type="Texture2D" uid="uid://cr3q8e2jctvyg" path="res://assets/ui/player/movement/InteractButtonPressed.png" id="6_e2wkv"]
+[ext_resource type="Texture2D" uid="uid://c382l1ql76f3r" path="res://assets/ui/player/movement/InteractButton.png" id="7_jjjhg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_68tce"]
+texture = ExtResource("3_2lk35")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gsg0a"]
+texture = ExtResource("4_e2wkv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7wqyy"]
+texture = ExtResource("6_e2wkv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u52be"]
+texture = ExtResource("7_jjjhg")
+
+[node name="MobileOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e2wkv")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Joystick" type="TextureRect" parent="CenterContainer/Window"]
+layout_mode = 1
+offset_left = 78.0
+offset_top = -570.0
+offset_right = 586.0
+offset_bottom = -62.0
+texture = ExtResource("1_68tce")
+
+[node name="JoyTouch" type="TextureRect" parent="CenterContainer/Window/Joystick"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 172.0
+offset_right = 330.0
+offset_bottom = 330.0
+texture = ExtResource("2_4s211")
+
+[node name="PauseButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 1698.0
+offset_top = -1046.0
+offset_right = 1834.0
+offset_bottom = -966.0
+theme_override_styles/pressed = SubResource("StyleBoxTexture_68tce")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gsg0a")
+
+[node name="InteractButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 623.0
+offset_top = -290.0
+offset_right = 847.0
+offset_bottom = -72.0
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7wqyy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_u52be")

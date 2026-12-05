@@ -18,3 +18,10 @@ res://scenes/ui/menu/Pause.tscn
 res://scenes/ui/interactables/ActionBlack.tscn
 res://scenes/ui/player/Hint.tscn
 res://scenes/ui/menu/Results.tscn
+res://scenes/ui/player/MobileOverlay.tscn
+res://scripts/systems/main.gd
+res://scripts/systems/game_session.gd
+res://scripts/player/Player.gd
+res://scripts/player/components/movement_controller.gd
+res://scripts/ui/player/mobile_overlay_ui.gd
+res://scripts/player/components/camera_controller.gd

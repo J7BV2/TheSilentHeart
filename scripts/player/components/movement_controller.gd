@@ -11,6 +11,13 @@ var player: CharacterBody3D
 func _ready() -> void:
 	player = get_parent() as CharacterBody3D
 
+var mobile_input_enabled := false
+var mobile_input_vector := Vector2.ZERO
+
+
+func set_mobile_input(value: Vector2) -> void:
+
+	mobile_input_vector = value.limit_length(1.0)
 
 func physics_update(delta: float) -> void:
 
@@ -24,11 +31,15 @@ func physics_update(delta: float) -> void:
 		player.velocity.y = 0.0
 
 	# Получаем направление из Input Map
-	var input_dir := Input.get_vector(
-		&"move_left",
-		&"move_right",
-		&"move_forward",
-		&"move_back"
+	var input_dir := (
+		mobile_input_vector
+		if mobile_input_enabled
+		else Input.get_vector(
+			&"move_left",
+			&"move_right",
+			&"move_forward",
+			&"move_back"
+		)
 	)
 
 	# Переводим направление в мировые координаты игрока
@@ -42,7 +53,7 @@ func physics_update(delta: float) -> void:
 	# Выбор скорости
 	var speed := walk_speed
 
-	if Input.is_action_pressed(&"run"):
+	if not mobile_input_enabled and Input.is_action_pressed(&"run"):
 		speed = run_speed
 
 	# Передвижение
