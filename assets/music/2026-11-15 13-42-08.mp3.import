@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://du1ffqxhghjie"
+path="res://.godot/imported/2026-11-15 13-42-08.mp3-a9eb13b170154f869d2764c9338a4c6b.mp3str"
+
+[deps]
+
+source_file="res://assets/music/2026-11-15 13-42-08.mp3"
+dest_files=["res://.godot/imported/2026-11-15 13-42-08.mp3-a9eb13b170154f869d2764c9338a4c6b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

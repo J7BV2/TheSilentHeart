@@ -193,7 +193,8 @@ func _on_confirm_pressed() -> void:
 		{
 			"text": "Рубка",
 			"duration": action_duration,
-			"minutes_to_advance": minutes_to_advance
+			"minutes_to_advance": minutes_to_advance,
+			"start_sound": &"chopping_sound"
 		}
 	)
 

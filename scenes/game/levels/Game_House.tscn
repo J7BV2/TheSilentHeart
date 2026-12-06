@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bt0paf5q3exmn" path="res://assets/models/World/Inside/House/House_inside.glb" id="2_ekcrl"]
 [ext_resource type="PackedScene" uid="uid://ckcj7xrqnj5y2" path="res://assets/models/Items/Lamp/Lantern.glb" id="3_vnf7m"]
 [ext_resource type="Material" uid="uid://5d4132havb47" path="res://assets/materials/metal_atlas.tres" id="4_4ifqm"]
-[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/door.gd" id="4_s5yin"]
+[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/Door.gd" id="4_s5yin"]
 [ext_resource type="Texture2D" uid="uid://nhdmb0ylahm" path="res://assets/textures/For_objects/soft_tarpaulin_atlas/soft_tarpaulin_diffuse1K.png" id="4_vmdak"]
 [ext_resource type="Material" uid="uid://cx1drptvh0ruw" path="res://assets/materials/weathered_planks.tres" id="5_igj70"]
 [ext_resource type="Material" uid="uid://b428fmd5s7s1o" path="res://assets/materials/clocks_face.tres" id="5_laxah"]
@@ -163,6 +163,7 @@ size = Vector3(0.307223, 0.190445, 0.328299)
 script = ExtResource("1_ekcrl")
 player_size = 0.9
 level_id = &"game_house"
+lantern_loop_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_fsyj8")

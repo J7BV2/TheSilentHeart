@@ -111,6 +111,21 @@ func change_location(
 
 	current_level = new_level
 
+	# Сообщаем AudioManager, находится ли игрок внутри дома.
+	AudioManager.set_fireplace_location_inside(
+		new_level.music_track == GameLevel.MusicTrack.HOUSE_INSIDE
+	)
+
+	# Выбираем музыку текущей локации.
+	match new_level.music_track:
+
+		GameLevel.MusicTrack.HOUSE_INSIDE:
+			AudioManager.play_inside_music()
+
+		GameLevel.MusicTrack.HOUSE_OUTSIDE:
+			AudioManager.play_outside_music()
+
+
 	# Перемещаем игрока к точке появления
 	player.global_transform = spawn.global_transform
 	
@@ -241,3 +256,6 @@ func _open_results_ui(won: bool) -> void:
 		push_error(
 			"[GameSession] Не удалось открыть Results!"
 		)
+
+func _exit_tree() -> void:
+	AudioManager.set_fireplace_location_inside(false)

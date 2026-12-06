@@ -19,6 +19,8 @@ var fade_out_seconds: float = 1.0
 var action_time_manager: TimeManager
 var applied_minutes: int = 0
 
+var start_sound: StringName = &""
+
 @onready var action_label: Label = get_node_or_null(
 	"CenterContainer/Window/Label"
 ) as Label
@@ -80,6 +82,10 @@ func setup(payload: Variant) -> void:
 			float(payload.get("fade_out", 1.0)),
 			0.01
 		)
+		
+		start_sound = StringName(
+			payload.get("start_sound", "")
+		)
 
 		# В обычных действиях оставляем старый интерфейс.
 		# В режиме сна показываем только часы.
@@ -126,6 +132,9 @@ func _start_action() -> void:
 		return
 
 	action_started = true
+
+	if start_sound != &"":
+		AudioManager.play_sound(start_sound)
 
 	var blink_tween: Tween = null
 

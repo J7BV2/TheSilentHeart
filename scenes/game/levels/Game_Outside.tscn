@@ -9,7 +9,7 @@
 [ext_resource type="ArrayMesh" uid="uid://oio1kci0src2" path="res://assets/models/World/Outside/Place/Place.obj" id="5_gx5ga"]
 [ext_resource type="Material" uid="uid://5d4132havb47" path="res://assets/materials/metal_atlas.tres" id="5_urbsh"]
 [ext_resource type="Material" uid="uid://dw62bivt2t2or" path="res://assets/materials/bark.tres" id="6_46t1j"]
-[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/door.gd" id="6_d3qgv"]
+[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/Door.gd" id="6_d3qgv"]
 [ext_resource type="Material" uid="uid://c7v4dyh2rdj0j" path="res://assets/materials/window_outside.tres" id="7_sifkl"]
 [ext_resource type="Material" uid="uid://dros0qdsu5311" path="res://assets/materials/wood_classic.tres" id="8_s5gnc"]
 [ext_resource type="Material" uid="uid://b4cay8b6bcmxh" path="res://assets/materials/icicle.tres" id="8_spgwl"]
@@ -90,6 +90,7 @@ size = Vector3(0.913574, 3.91641, 2.87405)
 script = ExtResource("1_12krm")
 player_size = 1.4
 level_id = &"game_outside"
+music_track = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_j54u8")

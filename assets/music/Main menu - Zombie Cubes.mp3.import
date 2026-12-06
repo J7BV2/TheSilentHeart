@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3l3f55eanv20"
+path="res://.godot/imported/Main menu - Zombie Cubes.mp3-61200f18539db8035bc109b18fb841e9.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Main menu - Zombie Cubes.mp3"
+dest_files=["res://.godot/imported/Main menu - Zombie Cubes.mp3-61200f18539db8035bc109b18fb841e9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -161,7 +161,8 @@ func _on_confirm_pressed() -> void:
 			"text": "Заточка топора",
 			"duration": GRIND_DURATION_SECONDS,
 			"minutes_to_advance": GRIND_TIME_MINUTES,
-			"on_completed": repair_callback
+			"on_completed": repair_callback,
+			"start_sound": &"axe_grinder_sound"
 		}
 	)
 

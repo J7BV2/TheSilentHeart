@@ -86,6 +86,8 @@ func transition_to(
 
 	is_transitioning = true
 
+	AudioManager.set_transition_ducked(true)
+
 	# Сохраняем исходное состояние блокировки.
 	var was_locked: bool = player_control_lock.is_locked
 
@@ -124,6 +126,7 @@ func transition_to(
 
 		player_control_lock.unlock_controls()
 
+	AudioManager.set_transition_ducked(false)
 
 	is_transitioning = false
 

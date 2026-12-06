@@ -133,7 +133,9 @@ func _on_confirm_pressed() -> void:
 			"advance_time_during_action": true,
 
 			"fade_in": 1.2,
-			"fade_out": 1.0
+			"fade_out": 1.0,
+			
+			"start_sound": &"sleep_confirm_sound"
 		}
 	)
 

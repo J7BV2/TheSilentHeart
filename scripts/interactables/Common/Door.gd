@@ -75,6 +75,7 @@ func interact(_actor: Node) -> void:
 
 		return
 
+	AudioManager.play_sound(&"door_sound")
 
 	# Запускаем переход.
 	is_transitioning = true

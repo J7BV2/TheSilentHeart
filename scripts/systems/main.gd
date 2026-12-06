@@ -8,6 +8,11 @@ const GAME_SESSION: PackedScene = preload(
 	"res://scenes/game/Game_Session.tscn"
 )
 
+@export_group("Audio")
+
+@export var music_config: LevelMusicConfig
+@export var sounds_config: SoundsConfig
+
 @onready var scene_container: Node = $SceneContainer
 
 var is_mobile_platform := false
@@ -20,6 +25,9 @@ func _ready() -> void:
 		or OS.has_feature("web_android")
 		or OS.has_feature("web_ios")
 	)
+
+	AudioManager.set_music_config(music_config)
+	AudioManager.set_sounds_config(sounds_config)
 
 	show_main_menu()
 
@@ -45,6 +53,8 @@ func show_main_menu() -> void:
 	# Показываем курсор в главном меню.
 	if not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	AudioManager.play_main_menu_music()
 
 	_show_scene(MAIN_MENU)
 

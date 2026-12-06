@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundsConfig" load_steps=9 format=3 uid="uid://c72fvpp3r3crn"]
+
+[ext_resource type="AudioStream" uid="uid://ne87g66gjsjv" path="res://assets/sounds/383808__deleted_user_7146007__metal-rubbing-grinding-together.wav" id="1_1uj6n"]
+[ext_resource type="AudioStream" uid="uid://bvv1cbohsrmjg" path="res://assets/sounds/708492__group39__sfx-wood-chopping_ext-_chopping-log-of-wood-on-stone-pedestal.wav" id="1_4tvkt"]
+[ext_resource type="Script" uid="uid://dqm1506itrltf" path="res://scripts/audio/SoundConfig.gd" id="1_eyybp"]
+[ext_resource type="AudioStream" uid="uid://dnvskvj0is380" path="res://assets/sounds/364922__lilmati__door-opening.wav" id="1_isyeo"]
+[ext_resource type="AudioStream" uid="uid://3avqh0enat5a" path="res://assets/sounds/387128__nooneisreal__the-fireplace-3.wav" id="4_locp3"]
+[ext_resource type="AudioStream" uid="uid://csa7yiyybu2y0" path="res://assets/sounds/798713__dauik__ignite_flame_01.mp3" id="5_feo77"]
+[ext_resource type="AudioStream" uid="uid://bltbddum3fq8c" path="res://assets/sounds/657359__antonxy__fire_far_open_close.wav" id="6_locp3"]
+[ext_resource type="AudioStream" uid="uid://db0bexmuygcn8" path="res://assets/sounds/383774__deleted_user_7146007__laying-down-on-getting-off-of-creaky-bed.wav" id="7_hrwjr"]
+
+[resource]
+script = ExtResource("1_eyybp")
+door_sound = ExtResource("1_isyeo")
+chopping_sound = ExtResource("1_4tvkt")
+axe_grinder_sound = ExtResource("1_1uj6n")
+sleep_confirm_sound = ExtResource("7_hrwjr")
+fireplace_ignition_sound = ExtResource("5_feo77")
+fireplace_burning_sound = ExtResource("4_locp3")
+lantern_loop = ExtResource("6_locp3")
+metadata/_custom_type_script = "uid://dqm1506itrltf"

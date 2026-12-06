@@ -518,7 +518,9 @@ func _on_confirm_pressed() -> void:
 		"minutes_to_advance": time_cost,
 
 		"start_fire_after_action": ignition_success,
-		"fire_duration_minutes": 40
+		"fire_duration_minutes": 40,
+		
+		"start_sound": &"fireplace_ignition_sound"
 	}
 
 	# Закрываем окно подготовки.
