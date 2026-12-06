@@ -1,5 +1,9 @@
 extends Control
 
+const ACTION_BLACK_SCENE: PackedScene = preload(
+	"res://scenes/ui/interactables/ActionBlack.tscn"
+)
+
 var selected_minutes: int = 8 * 60
 var step_minutes: int = 1
 
@@ -102,13 +106,36 @@ func _on_confirm_pressed() -> void:
 	if time_manager == null:
 		return
 
-	# Дополнительная защита от перемотки назад.
-	if selected_minutes <= time_manager.current_minutes:
+	var minutes_to_advance := (
+		selected_minutes - time_manager.current_minutes
+	)
+
+	if minutes_to_advance <= 0:
 		return
 
-	time_manager.set_game_time(selected_minutes)
+	# 40 игровых минут = 6 секунд анимации.
+	var action_duration := clampf(
+		float(minutes_to_advance) * 0.15,
+		3.0,
+		12.0
+	)
 
+	# Закрываем окно выбора сна.
 	InterfaceManager.close_ui()
+
+	# Запускаем затемнённую сцену.
+	InterfaceManager.open_ui(
+		ACTION_BLACK_SCENE,
+		{
+			"duration": action_duration,
+			"minutes_to_advance": minutes_to_advance,
+
+			"advance_time_during_action": true,
+
+			"fade_in": 1.2,
+			"fade_out": 1.0
+		}
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:

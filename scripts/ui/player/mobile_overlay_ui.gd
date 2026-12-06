@@ -1,12 +1,15 @@
 class_name MobileOverlay
 extends Control
 
+
 signal move_vector_changed(value: Vector2)
 signal pause_pressed
 signal interact_pressed
 
+
 const DEADZONE := 0.12
 const JOYSTICK_RADIUS_FACTOR := 0.34
+
 
 @onready var center_container: Control = $CenterContainer
 @onready var window: Control = $CenterContainer/Window
@@ -18,21 +21,29 @@ const JOYSTICK_RADIUS_FACTOR := 0.34
 	$CenterContainer/Window/Joystick/JoyTouch
 
 @onready var pause_button: Button = \
-	$CenterContainer/Window/PauseButton
+	$CenterContainer2/RightWindow/PauseButton
 
 @onready var interact_button: Button = \
-	$CenterContainer/Window/InteractButton
+	$CenterContainer2/RightWindow/InteractButton
+
 
 var joystick_touch_index := -1
+
+# Состояние блокировки мобильного управления.
+var _transition_input_locked: bool = false
+
+var _input_was_processing_before_transition: bool = false
+var _pause_was_disabled_before_transition: bool = false
+var _interact_was_disabled_before_transition: bool = false
 
 
 func _ready() -> void:
 
-	# Мобильный интерфейс занимает весь экран.
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
 
-	# Прозрачные элементы не должны блокировать
-	# касания по игровому пространству.
+	# Прозрачные элементы не блокируют касания.
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -49,6 +60,60 @@ func _ready() -> void:
 	InterfaceManager.ui_closed.connect(_on_ui_closed)
 
 	_reset_joystick()
+
+
+# Управление мобильным вводом во время перехода.
+func set_transition_input_enabled(enabled: bool) -> void:
+
+	if not enabled:
+
+		if _transition_input_locked:
+			return
+
+		_transition_input_locked = true
+
+		# Запоминаем исходное состояние.
+		_input_was_processing_before_transition = (
+			is_processing_input()
+		)
+
+		_pause_was_disabled_before_transition = (
+			pause_button.disabled
+		)
+
+		_interact_was_disabled_before_transition = (
+			interact_button.disabled
+		)
+
+		# Сбрасываем джойстик.
+		_reset_joystick()
+
+		# Блокируем обработку касаний.
+		set_process_input(false)
+
+		# Блокируем кнопки.
+		pause_button.disabled = true
+		interact_button.disabled = true
+
+	else:
+
+		if not _transition_input_locked:
+			return
+
+		# Возвращаем исходное состояние.
+		set_process_input(
+			_input_was_processing_before_transition
+		)
+
+		pause_button.disabled = (
+			_pause_was_disabled_before_transition
+		)
+
+		interact_button.disabled = (
+			_interact_was_disabled_before_transition
+		)
+
+		_transition_input_locked = false
 
 
 func _input(event: InputEvent) -> void:
@@ -100,7 +165,9 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
-func _to_joystick_local(screen_position: Vector2) -> Vector2:
+func _to_joystick_local(
+	screen_position: Vector2
+) -> Vector2:
 
 	return (
 		joystick.get_global_transform_with_canvas()

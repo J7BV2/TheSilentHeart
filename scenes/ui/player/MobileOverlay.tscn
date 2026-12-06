@@ -55,20 +55,30 @@ offset_right = 330.0
 offset_bottom = 330.0
 texture = ExtResource("2_4s211")
 
-[node name="PauseButton" type="Button" parent="CenterContainer/Window"]
+[node name="CenterContainer2" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="RightWindow" type="Control" parent="CenterContainer2"]
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="CenterContainer2/RightWindow"]
 layout_mode = 0
-offset_left = 1698.0
-offset_top = -1046.0
-offset_right = 1834.0
-offset_bottom = -966.0
+offset_left = -222.0
+offset_top = 34.0
+offset_right = -86.0
+offset_bottom = 114.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_68tce")
 theme_override_styles/normal = SubResource("StyleBoxTexture_gsg0a")
 
-[node name="InteractButton" type="Button" parent="CenterContainer/Window"]
+[node name="InteractButton" type="Button" parent="CenterContainer2/RightWindow"]
 layout_mode = 0
-offset_left = 623.0
-offset_top = -290.0
-offset_right = 847.0
-offset_bottom = -72.0
+offset_left = -263.0
+offset_top = 488.0
+offset_right = -39.0
+offset_bottom = 706.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7wqyy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_u52be")

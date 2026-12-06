@@ -13,6 +13,14 @@ const RESULTS_SCENE: PackedScene = preload(
 	"res://scenes/ui/menu/Results.tscn"
 )
 
+@onready var location_transition: LocationTransitionController = (
+	$LocationTransition
+)
+
+@onready var player_control_lock: PlayerControlLock = (
+	$Player/ControlLock
+)
+
 const REQUIRED_FIRE_MINUTES: int = 10 * 60
 
 @onready var player: CharacterBody3D = $Player
@@ -111,11 +119,15 @@ func change_location(
 
 	player.velocity = Vector3.ZERO
 	
+	# Сбрасываем физическую интерполяцию после телепортации.
+	player.reset_physics_interpolation()
+	
 	# Восстанавливаем предметы, которые были выброшены
 	# именно в эту локацию.
 	_restore_dropped_items(new_level)
 
 	return true
+
 
 func _restore_dropped_items(level: GameLevel) -> void:
 

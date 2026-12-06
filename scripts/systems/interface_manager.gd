@@ -11,6 +11,7 @@ signal ui_closed
 
 
 func _ready() -> void:
+
 	# Менеджер должен работать даже во время паузы.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	blur_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	var shader_material := ShaderMaterial.new()
+
 	shader_material.shader = preload(
 		"res://shaders/ui/bed_blur.gdshader"
 	)
@@ -37,6 +39,7 @@ func _ready() -> void:
 
 	add_child(blur_overlay)
 
+
 func open_ui(scene: PackedScene, payload: Variant = null) -> void:
 
 	if is_instance_valid(current_ui):
@@ -45,7 +48,11 @@ func open_ui(scene: PackedScene, payload: Variant = null) -> void:
 	var ui := scene.instantiate() as Control
 
 	if ui == null:
-		push_error("InterfaceManager: корень интерфейса должен быть Control!")
+
+		push_error(
+			"InterfaceManager: корень интерфейса должен быть Control!"
+		)
+
 		return
 
 	was_paused_before_ui = get_tree().paused
@@ -78,16 +85,18 @@ func close_ui() -> void:
 	current_ui = null
 
 	blur_overlay.visible = false
-	
+
 	# Восстанавливаем предыдущее состояние игры.
 	get_tree().paused = was_paused_before_ui
 
 	# Возвращаем захват мыши.
 	if not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		
+
 	ui_closed.emit()
 
+
 func hide_prompt() -> void:
+
 	if prompt_label:
 		prompt_label.hide()

@@ -9,7 +9,7 @@
 [ext_resource type="ArrayMesh" uid="uid://oio1kci0src2" path="res://assets/models/World/Outside/Place/Place.obj" id="5_gx5ga"]
 [ext_resource type="Material" uid="uid://5d4132havb47" path="res://assets/materials/metal_atlas.tres" id="5_urbsh"]
 [ext_resource type="Material" uid="uid://dw62bivt2t2or" path="res://assets/materials/bark.tres" id="6_46t1j"]
-[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/Door.gd" id="6_d3qgv"]
+[ext_resource type="Script" uid="uid://63vcxguukpdd" path="res://scripts/interactables/Common/door.gd" id="6_d3qgv"]
 [ext_resource type="Material" uid="uid://c7v4dyh2rdj0j" path="res://assets/materials/window_outside.tres" id="7_sifkl"]
 [ext_resource type="Material" uid="uid://dros0qdsu5311" path="res://assets/materials/wood_classic.tres" id="8_s5gnc"]
 [ext_resource type="Material" uid="uid://b4cay8b6bcmxh" path="res://assets/materials/icicle.tres" id="8_spgwl"]
@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bdr4cvgdpe8ov" path="res://assets/models/Buttons/Go_for_resourses_sign.glb" id="18_phcn2"]
 [ext_resource type="Resource" uid="uid://csmsh1rrj3ek5" path="res://resoursces/items/log.tres" id="19_s5gnc"]
 [ext_resource type="Script" uid="uid://chha8s8qlp1wj" path="res://scripts/items/item_spawn_point.gd" id="22_3bag7"]
-[ext_resource type="Script" uid="uid://6a1pbaahq2q7" path="res://scripts/interactables/Game_Outside/Sign.gd" id="23_ktk5y"]
+[ext_resource type="Script" uid="uid://6a1pbaahq2q7" path="res://scripts/interactables/Game_Outside/sign.gd" id="23_ktk5y"]
 [ext_resource type="Resource" uid="uid://d3nw245tubc34" path="res://resoursces/items/tinder.tres" id="23_phcn2"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e7b0"]
@@ -376,7 +376,7 @@ shape = SubResource("BoxShape3D_phcn2")
 [node name="SpawnPoints" type="Node3D" parent="."]
 
 [node name="FromHouse" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.28342, 7.46602, -1.71315)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.28342, 8.51655, -1.53428)
 
 [node name="ItemSpawnPoints" type="Node3D" parent="."]
 
