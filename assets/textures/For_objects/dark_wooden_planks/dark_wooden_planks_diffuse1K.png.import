@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6dlcver7i2m1"
-path.s3tc="res://.godot/imported/dark_wooden_planks_diffuse2K.png-a3c25bb152a0845617b4e30dfc4963be.s3tc.ctex"
-path.etc2="res://.godot/imported/dark_wooden_planks_diffuse2K.png-a3c25bb152a0845617b4e30dfc4963be.etc2.ctex"
+uid="uid://bq8amx4qlod5f"
+path.s3tc="res://.godot/imported/dark_wooden_planks_diffuse1K.png-85ee2ce179695e685a1ae14f76011ab7.s3tc.ctex"
+path.etc2="res://.godot/imported/dark_wooden_planks_diffuse1K.png-85ee2ce179695e685a1ae14f76011ab7.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/For_objects/dark_wooden_planks/dark_wooden_planks_diffuse2K.png"
-dest_files=["res://.godot/imported/dark_wooden_planks_diffuse2K.png-a3c25bb152a0845617b4e30dfc4963be.s3tc.ctex", "res://.godot/imported/dark_wooden_planks_diffuse2K.png-a3c25bb152a0845617b4e30dfc4963be.etc2.ctex"]
+source_file="res://assets/textures/For_objects/dark_wooden_planks/dark_wooden_planks_diffuse1K.png"
+dest_files=["res://.godot/imported/dark_wooden_planks_diffuse1K.png-85ee2ce179695e685a1ae14f76011ab7.s3tc.ctex", "res://.godot/imported/dark_wooden_planks_diffuse1K.png-85ee2ce179695e685a1ae14f76011ab7.etc2.ctex"]
 
 [params]
 

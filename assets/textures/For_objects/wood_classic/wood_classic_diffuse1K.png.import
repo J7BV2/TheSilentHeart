@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2y0ah1oxkbi0"
-path.s3tc="res://.godot/imported/wood_classic_diffuse2K.png-3f8d4f60c653727e252da06896859d6f.s3tc.ctex"
-path.etc2="res://.godot/imported/wood_classic_diffuse2K.png-3f8d4f60c653727e252da06896859d6f.etc2.ctex"
+uid="uid://bpg3wgyy0t8sr"
+path.s3tc="res://.godot/imported/wood_classic_diffuse1K.png-682f3a4af2b779c83b745d877d95f866.s3tc.ctex"
+path.etc2="res://.godot/imported/wood_classic_diffuse1K.png-682f3a4af2b779c83b745d877d95f866.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/For_objects/wood_classic/wood_classic_diffuse2K.png"
-dest_files=["res://.godot/imported/wood_classic_diffuse2K.png-3f8d4f60c653727e252da06896859d6f.s3tc.ctex", "res://.godot/imported/wood_classic_diffuse2K.png-3f8d4f60c653727e252da06896859d6f.etc2.ctex"]
+source_file="res://assets/textures/For_objects/wood_classic/wood_classic_diffuse1K.png"
+dest_files=["res://.godot/imported/wood_classic_diffuse1K.png-682f3a4af2b779c83b745d877d95f866.s3tc.ctex", "res://.godot/imported/wood_classic_diffuse1K.png-682f3a4af2b779c83b745d877d95f866.etc2.ctex"]
 
 [params]
 
