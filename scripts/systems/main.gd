@@ -24,6 +24,7 @@ func _ready() -> void:
 		OS.has_feature("mobile")
 		or OS.has_feature("web_android")
 		or OS.has_feature("web_ios")
+		or OS.has_feature("linuxbsd")
 	)
 
 	AudioManager.set_music_config(music_config)
