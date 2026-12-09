@@ -9,10 +9,18 @@ extends Control
 @onready var choice_button: Button = \
 	$CenterContainer/Window/ChoiceButton
 
+@onready var day_number_label: Label = (
+	get_node_or_null(
+		"CenterContainer/Window/DayNumber"
+	) as Label
+)
+
 
 var background: ColorRect
 var is_victory: bool = false
+var game_mode: StringName = &"one_day"
 
+var day_number: int = 1
 
 func _ready() -> void:
 
@@ -61,6 +69,27 @@ func setup(payload: Variant) -> void:
 			payload.get("won", false)
 		)
 
+		game_mode = StringName(
+			payload.get("game_mode", "one_day")
+		)
+
+		day_number = int(
+			payload.get("day_number", 1)
+		)
+
+	# Настраиваем отображение номера дня.
+	if day_number_label != null:
+
+		day_number_label.visible = (
+			game_mode == &"endless"
+		)
+
+		if game_mode == &"endless":
+
+			day_number_label.text = (
+				"ДЕНЬ %d" % day_number
+			)
+
 	# Первая надпись.
 	you_label.text = "ВЫ"
 
@@ -75,7 +104,6 @@ func setup(payload: Variant) -> void:
 		result_label.text = "ЗАМЁРЗЛИ"
 		choice_button.text = "ВЫЙТИ В МЕНЮ"
 
-	# Запускаем последовательность появления.
 	_play_intro()
 
 
@@ -138,20 +166,22 @@ func _on_choice_button_pressed() -> void:
 
 	var main := get_tree().current_scene
 
-	# Закрываем экран результатов.
-	InterfaceManager.close_ui()
-
 	if main == null:
 		return
 
-	# Победа — новая игра.
+	# Если была победа в режиме одного дня,
+	# начинаем новую игру с тем же режимом.
 	if is_victory:
 
 		if main.has_method("start_game"):
-			main.start_game()
 
-	# Поражение — главное меню.
-	else:
+			main.start_game(game_mode)
 
-		if main.has_method("show_main_menu"):
-			main.show_main_menu()
+		return
+
+	# При поражении возвращаемся в меню.
+	InterfaceManager.close_ui()
+
+	if main.has_method("show_main_menu"):
+
+		main.show_main_menu()

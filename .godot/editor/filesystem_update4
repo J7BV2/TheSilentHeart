@@ -1,17 +1,10 @@
 res://default_env.tres
-res://scenes/game/Game_Session.tscn
-res://shaders/ui/bed_blur.gdshader
-res://scripts/player/components/player_health.gd
-res://scripts/interactables/Game_Outside/woodshed.gd
-res://scripts/systems/scavenging_manager.gd
-res://scripts/ui/common/action_ui.gd
-res://scripts/systems/game_session.gd
-res://scripts/ui/game_outside/sign_ui.gd
-res://scenes/ui/interactables/Sign.tscn
-res://scripts/interactables/Game_Outside/sign.gd
 res://scenes/main/Main.tscn
+res://shaders/ui/bed_blur.gdshader
+res://scripts/systems/main.gd
 res://scenes/main/Main_Menu.tscn
 res://scenes/player/Player.tscn
+res://scenes/game/Game_Session.tscn
 res://scenes/ui/interactables/Bed.tscn
 res://scenes/ui/items/ItemInspection.tscn
 res://scenes/game/levels/Game_House.tscn
@@ -27,5 +20,6 @@ res://scenes/ui/interactables/ActionBlack.tscn
 res://scenes/ui/player/Hint.tscn
 res://scenes/ui/menu/Results.tscn
 res://scenes/ui/player/MobileOverlay.tscn
+res://scenes/ui/interactables/Sign.tscn
 res://scenes/ui/menu/Tutorial.tscn
 res://scenes/ui/menu/GameMode.tscn

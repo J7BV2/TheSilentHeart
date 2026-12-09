@@ -130,3 +130,24 @@ static func format_duration(total_minutes: int) -> String:
 		return "%d ч." % hours
 
 	return "%d мин." % minutes
+
+
+# --------------------------------------------------
+# НАЧАЛО НОВОГО ДНЯ
+# --------------------------------------------------
+
+func start_new_day() -> void:
+
+	# Возвращаем начало игрового дня.
+	current_minutes = START_TIME
+
+	# Обнуляем накопитель реального времени.
+	time_accumulator = 0.0
+
+	# Возобновляем ход времени.
+	is_running = true
+
+	# Обновляем часы в интерфейсе.
+	time_changed.emit(
+		get_time_string()
+	)

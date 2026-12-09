@@ -8,6 +8,10 @@ const GAME_SESSION: PackedScene = preload(
 	"res://scenes/game/Game_Session.tscn"
 )
 
+const GAME_MODE_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/GameMode.tscn"
+)
+
 @export_group("Audio")
 
 @export var music_config: LevelMusicConfig
@@ -33,25 +37,34 @@ func _ready() -> void:
 	show_main_menu()
 
 
-func _show_scene(scene: PackedScene) -> void:
+func _show_scene(
+	scene: PackedScene,
+	selected_mode: StringName = &"one_day"
+) -> void:
 
 	for child in scene_container.get_children():
+
 		scene_container.remove_child(child)
 		child.queue_free()
 
 	var instance := scene.instantiate()
 
-	# Передаём информацию об устройстве
-	# в игровую сессию.
+	# Передаём настройки игровой сессии ДО её добавления в дерево.
 	if instance is GameSession:
-		(instance as GameSession).mobile_controls_enabled = is_mobile_platform
+
+		var session := instance as GameSession
+
+		session.mobile_controls_enabled = is_mobile_platform
+		session.game_mode = selected_mode
 
 	scene_container.add_child(instance)
 
 
 func show_main_menu() -> void:
 
-	# Показываем курсор в главном меню.
+	if is_instance_valid(InterfaceManager.current_ui):
+		InterfaceManager.close_ui()
+
 	if not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -60,10 +73,41 @@ func show_main_menu() -> void:
 	_show_scene(MAIN_MENU)
 
 
-func start_game() -> void:
+# --------------------------------------------------
+# ОТКРЫТИЕ ВЫБОРА РЕЖИМА
+# --------------------------------------------------
 
-	# Захватываем мышь для игрового процесса.
+func open_game_mode() -> void:
+
+	if is_instance_valid(InterfaceManager.current_ui):
+		return
+
+	InterfaceManager.open_ui(
+		GAME_MODE_SCENE
+	)
+
+
+func start_game(selected_mode: StringName = &"one_day") -> void:
+
+	# Проверяем выбранный режим.
+	if (
+		selected_mode != &"one_day"
+		and selected_mode != &"endless"
+	):
+		selected_mode = &"one_day"
+
+	# Закрываем окно выбора режима или результатов.
+	if is_instance_valid(InterfaceManager.current_ui):
+
+		InterfaceManager.close_ui()
+
+	# Захватываем мышь.
 	if not DisplayServer.is_touchscreen_available():
+
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	_show_scene(GAME_SESSION)
+	# Запускаем игру с выбранным режимом.
+	_show_scene(
+		GAME_SESSION,
+		selected_mode
+	)

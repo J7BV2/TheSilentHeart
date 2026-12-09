@@ -25,7 +25,27 @@ const RESULTS_SCENE: PackedScene = preload(
 	$Player/ControlLock
 )
 
-const REQUIRED_FIRE_MINUTES: int = 10 * 60
+
+# --------------------------------------------------
+# РЕЖИМЫ ИГРЫ
+# --------------------------------------------------
+
+const MODE_ONE_DAY: StringName = &"one_day"
+const MODE_ENDLESS: StringName = &"endless"
+
+# Сколько часов горения необходимо для успешной ночи.
+const REQUIRED_FIRE_MINUTES: int = 8 * 60
+
+
+# Текущий режим игры.
+var game_mode: StringName = MODE_ONE_DAY
+
+# Номер текущего дня.
+var day_number: int = 1
+
+# Защита от повторного запуска перехода между днями.
+var is_advancing_day: bool = false
+
 
 @onready var player: CharacterBody3D = $Player
 @onready var level_container: Node3D = $LevelContainer
@@ -36,6 +56,12 @@ var result_shown: bool = false
 var mobile_controls_enabled: bool = false
 
 func _ready() -> void:
+
+	if game_mode != MODE_ONE_DAY and game_mode != MODE_ENDLESS:
+
+		game_mode = MODE_ONE_DAY
+
+	day_number = 1
 
 	ItemRegistry.reset_for_new_game()
 
@@ -200,20 +226,100 @@ func _restore_dropped_items(level: GameLevel) -> void:
 
 func _on_day_finished() -> void:
 
-	# Проверяем оставшееся время горения печи.
+	if result_shown or is_advancing_day:
+		return
+
+	# Проверяем, хватает ли топлива на ночь.
 	var has_enough_fire := (
 		FireplaceState.is_burning
 		and FireplaceState.remaining_burn_minutes
 		>= REQUIRED_FIRE_MINUTES
 	)
 
-	if has_enough_fire:
+	# БЕСКОНЕЧНЫЙ РЕЖИМ.
+	if game_mode == MODE_ENDLESS:
 
-		_show_results(true)
+		if has_enough_fire:
 
-	else:
+			_advance_to_next_day()
 
+		else:
+
+			_show_results(false)
+
+		return
+
+	# РЕЖИМ ОДНОГО ДНЯ.
+	_show_results(has_enough_fire)
+
+
+# --------------------------------------------------
+# ПЕРЕХОД НА СЛЕДУЮЩИЙ ДЕНЬ
+# --------------------------------------------------
+
+func _advance_to_next_day() -> void:
+
+	if is_advancing_day or result_shown:
+		return
+
+	is_advancing_day = true
+
+	print(
+		"[GameSession] Переход на следующий день. День: ",
+		day_number + 1
+	)
+
+	# Останавливаем игровые часы.
+	time_manager.is_running = false
+
+	# Замораживаем игрока на время перехода.
+	player.velocity = Vector3.ZERO
+	player.set_physics_process(false)
+
+	# Симулируем ночное горение.
+	var night_consumed := FireplaceState.consume_burn_minutes(
+		REQUIRED_FIRE_MINUTES
+	)
+
+	if not night_consumed:
+
+		is_advancing_day = false
 		_show_results(false)
+
+		return
+
+	# Возвращаем игрока домой.
+	# ItemRegistry при этом НЕ сбрасывается.
+	var moved_to_house := change_location(
+		HOUSE_SCENE,
+		&"PlayerStart"
+	)
+
+	if not moved_to_house:
+
+		is_advancing_day = false
+		_show_results(false)
+
+		return
+
+	# Восстанавливаем здоровье после ночи.
+	player.health_component.reset_for_new_day()
+
+	# Увеличиваем номер дня.
+	day_number += 1
+
+	# Возобновляем физику игрока.
+	player.set_physics_process(true)
+
+	# Устанавливаем 08:00 и запускаем время.
+	time_manager.start_new_day()
+
+	is_advancing_day = false
+
+	print(
+		"[GameSession] Начался день ",
+		day_number
+	)
 
 
 func _show_results(won: bool) -> void:
@@ -223,10 +329,14 @@ func _show_results(won: bool) -> void:
 
 	result_shown = true
 
-	# Завершаем поход и снимаем защиту HP.
-	scavenging_manager.cancel_expedition()
+	print(
+		"[GameSession] Завершение игры. Победа: ",
+		won
+	)
 
-	print("[GameSession] Завершение игры. Победа: ", won)
+	# Завершаем поход, если он активен.
+	if is_instance_valid(scavenging_manager):
+		scavenging_manager.cancel_expedition()
 
 	# Останавливаем время.
 	time_manager.is_running = false
@@ -235,9 +345,11 @@ func _show_results(won: bool) -> void:
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(false)
 
-	# Открываем результаты после завершения
-	# текущей обработки игровой логики.
-	call_deferred("_open_results_ui", won)
+	# Открываем результаты.
+	call_deferred(
+		"_open_results_ui",
+		won
+	)
 
 
 func _open_results_ui(won: bool) -> void:
@@ -253,7 +365,11 @@ func _open_results_ui(won: bool) -> void:
 	InterfaceManager.open_ui(
 		RESULTS_SCENE,
 		{
-			"won": won
+			"won": won,
+
+			"game_mode": game_mode,
+
+			"day_number": day_number
 		}
 	)
 
@@ -266,3 +382,16 @@ func _open_results_ui(won: bool) -> void:
 
 func _exit_tree() -> void:
 	AudioManager.set_fireplace_location_inside(false)
+
+
+# --------------------------------------------------
+# ИНФОРМАЦИЯ О РЕЖИМЕ
+# --------------------------------------------------
+
+func get_mode_display_text() -> String:
+
+	if game_mode == MODE_ENDLESS:
+
+		return "БЕСКОНЕЧНЫЙ РЕЖИМ — ДЕНЬ %d" % day_number
+
+	return "РЕЖИМ: ОДИН ДЕНЬ"

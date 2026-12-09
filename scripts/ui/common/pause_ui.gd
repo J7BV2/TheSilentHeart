@@ -9,6 +9,11 @@ extends Control
 @onready var exit_button: Button = \
 	$CenterContainer/Window/ExitButton
 
+@onready var game_mode_label: Label = (
+	get_node_or_null(
+		"CenterContainer/Window/GameModeLabel"
+	) as Label
+)
 
 func _ready() -> void:
 
@@ -32,6 +37,8 @@ func _ready() -> void:
 	exit_button.pressed.connect(
 		_on_exit_pressed
 	)
+	
+	_update_game_mode_label()
 
 
 # Продолжить игру.
@@ -73,3 +80,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		InterfaceManager.close_ui()
 
 		get_viewport().set_input_as_handled()
+
+
+# --------------------------------------------------
+# ОТОБРАЖЕНИЕ РЕЖИМА ИГРЫ
+# --------------------------------------------------
+
+func _update_game_mode_label() -> void:
+
+	if game_mode_label == null:
+		return
+
+	var session := get_tree().get_first_node_in_group(
+		"game_session"
+	) as GameSession
+
+	if session == null:
+		game_mode_label.text = ""
+		return
+
+	game_mode_label.text = (
+		session.get_mode_display_text()
+	)

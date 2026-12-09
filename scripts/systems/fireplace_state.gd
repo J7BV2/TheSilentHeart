@@ -141,3 +141,47 @@ func get_heat_output_percent() -> int:
 	)
 
 	return roundi(heat * 100.0)
+
+
+# --------------------------------------------------
+# СПИСАНИЕ ТОПЛИВА ЗА НОЧЬ
+# --------------------------------------------------
+
+func consume_burn_minutes(minutes: int) -> bool:
+
+	if minutes <= 0:
+		return false
+
+	if not is_burning:
+		return false
+
+	if remaining_burn_minutes < minutes:
+		return false
+
+	var previous_burning := is_burning
+	var previous_remaining := remaining_burn_minutes
+
+	# Списываем необходимое количество топлива.
+	remaining_burn_minutes = maxi(
+		remaining_burn_minutes - minutes,
+		0
+	)
+
+	# Если топлива больше нет, печь гаснет.
+	if remaining_burn_minutes <= 0:
+
+		remaining_burn_minutes = 0
+		is_burning = false
+
+	# Обновляем интерфейс печи.
+	if (
+		previous_burning != is_burning
+		or previous_remaining != remaining_burn_minutes
+	):
+
+		state_changed.emit(
+			is_burning,
+			remaining_burn_minutes
+		)
+
+	return true

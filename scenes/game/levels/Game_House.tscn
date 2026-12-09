@@ -141,7 +141,7 @@ radius = 0.097168
 size = Vector3(0.78125, 2.04306, 0.601944)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t0hux"]
-size = Vector3(0.640137, 0.415405, 1.08594)
+size = Vector3(0.552368, 0.415405, 1.08594)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_60y21"]
 size = Vector3(1.0083, 2.00562, 0.0885127)
@@ -452,7 +452,7 @@ shape = SubResource("BoxShape3D_357fn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.10998, 0.247439, -0.752656)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Wood_Stash"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.179932, 0.159973, 0.0429688)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.136048, 0.159973, 0.0429688)
 shape = SubResource("BoxShape3D_t0hux")
 
 [node name="Interactables" type="Node3D" parent="."]

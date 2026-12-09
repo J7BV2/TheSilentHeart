@@ -1,5 +1,6 @@
-[gd_scene load_steps=25 format=3 uid="uid://cd10itjlumg40"]
+[gd_scene load_steps=26 format=3 uid="uid://cd10itjlumg40"]
 
+[ext_resource type="Script" uid="uid://1g3qxsriqfyu" path="res://scripts/ui/common/game_mode_ui.gd" id="1_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://c164vw8gd4vek" path="res://assets/ui/menu/GameMode/Background.png" id="1_xfwny"]
 [ext_resource type="Texture2D" uid="uid://dovgoc2y4ul0u" path="res://assets/ui/menu/GameMode/ModeButtonFocus.png" id="2_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://rhwlwubcfyh3" path="res://assets/ui/menu/GameMode/ModeButtonPressed.png" id="3_k8ubt"]
@@ -58,6 +59,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_g8bhs")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1

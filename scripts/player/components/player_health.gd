@@ -171,6 +171,15 @@ func reset_for_new_game() -> void:
 	)
 
 
+# --------------------------------------------------
+# ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ ПОСЛЕ НОЧИ
+# --------------------------------------------------
+
+func reset_for_new_day() -> void:
+
+	reset_for_new_game()
+
+
 func set_expedition_protection(enabled: bool) -> void:
 
 	expedition_protection = enabled

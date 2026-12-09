@@ -9,8 +9,8 @@ func _ready() -> void:
 func _on_input_event(_camera: Camera3D, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if _is_press(event):
 		var main = get_tree().current_scene
-		if main and main.has_method("start_game"):
-			main.call("start_game")
+		if main and main.has_method("open_game_mode"):
+			main.call("open_game_mode")
 
 func _is_press(event: InputEvent) -> bool:
 	var pressed := false
