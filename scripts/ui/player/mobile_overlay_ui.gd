@@ -58,11 +58,19 @@ func _ready() -> void:
 		Control.PRESET_FULL_RECT
 	)
 
-	# Прозрачные элементы не блокируют касания.
+	# Все контейнеры должны пропускать касания.
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 	center_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	right_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	right_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	left_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Сам джойстик тоже не должен блокировать касания.
 	joystick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	joystick_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
