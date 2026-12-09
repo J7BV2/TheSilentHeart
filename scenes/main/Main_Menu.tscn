@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dyc7w02ih3mnb"]
+[gd_scene load_steps=35 format=3 uid="uid://dyc7w02ih3mnb"]
 
 [ext_resource type="Environment" uid="uid://dt66w20wbkija" path="res://resoursces/Test_Environment/new_environment.tres" id="1_1kppg"]
 [ext_resource type="PackedScene" uid="uid://dwiqjykcux5bf" path="res://assets/models/World/Outside/House/House_outside.glb" id="1_bvopx"]
@@ -24,6 +24,7 @@
 [ext_resource type="Material" uid="uid://22syqusupujm" path="res://assets/materials/soft_tarpaulin_atlas.tres" id="11_baykr"]
 [ext_resource type="Material" uid="uid://cefw77ryu5lpc" path="res://assets/materials/tree_atlas.tres" id="14_j8blv"]
 [ext_resource type="Material" uid="uid://k1gwna3hsonn" path="res://assets/materials/grey_planks.tres" id="15_6faoj"]
+[ext_resource type="Script" uid="uid://b8g5iw4lnhxrv" path="res://scripts/Menu_UI/Settings_Button.gd" id="21_74b4h"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ng4m3"]
 emission_shape_offset = Vector3(1, -0.2, 0)
@@ -296,6 +297,7 @@ transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, 
 surface_material_override/0 = ExtResource("15_6faoj")
 
 [node name="Area3D" type="Area3D" parent="Buttons 3D/Settings_button2"]
+script = ExtResource("21_74b4h")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Buttons 3D/Settings_button2/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0403366, -0.0242767, -0.217407)

@@ -178,7 +178,7 @@ func _handle_screen_drag(
 
 	_apply_look(
 		relative,
-		touch_sensitivity
+		touch_sensitivity * SettingsManager.touch_sensitivity_multiplier
 	)
 
 
@@ -231,7 +231,7 @@ func _handle_mouse_motion(
 
 		_apply_look(
 			event.relative,
-			mouse_sensitivity
+			mouse_sensitivity * SettingsManager.mouse_sensitivity_multiplier
 		)
 
 		return
@@ -242,7 +242,7 @@ func _handle_mouse_motion(
 
 		_apply_look(
 			event.relative,
-			touch_sensitivity
+			touch_sensitivity * SettingsManager.touch_sensitivity_multiplier
 		)
 
 

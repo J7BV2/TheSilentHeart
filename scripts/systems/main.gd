@@ -23,6 +23,7 @@ var is_mobile_platform := false
 
 
 func _ready() -> void:
+	add_to_group("main")
 
 	is_mobile_platform = (
 		OS.has_feature("mobile")
@@ -33,6 +34,9 @@ func _ready() -> void:
 
 	AudioManager.set_music_config(music_config)
 	AudioManager.set_sounds_config(sounds_config)
+	
+	if not is_mobile_platform:
+		SettingsManager.apply_display_settings()
 
 	show_main_menu()
 
@@ -86,6 +90,18 @@ func open_game_mode() -> void:
 		GAME_MODE_SCENE
 	)
 
+func open_settings() -> void:
+	if is_instance_valid(InterfaceManager.current_ui):
+		
+		InterfaceManager.push_ui(
+			preload("res://scenes/ui/menu/Settings.tscn")
+		)
+
+	else:
+		
+		InterfaceManager.open_ui(
+			preload("res://scenes/ui/menu/Settings.tscn")
+		)
 
 func start_game(selected_mode: StringName = &"one_day") -> void:
 

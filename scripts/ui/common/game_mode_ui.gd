@@ -109,13 +109,13 @@ func _on_confirm_pressed() -> void:
 
 func _on_cancel_pressed() -> void:
 
-	InterfaceManager.close_ui()
+	InterfaceManager.close_ui(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("ui_cancel"):
 
-		InterfaceManager.close_ui()
+		InterfaceManager.close_ui(false)
 
 		get_viewport().set_input_as_handled()

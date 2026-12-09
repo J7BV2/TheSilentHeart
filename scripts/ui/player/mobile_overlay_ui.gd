@@ -53,6 +53,7 @@ var _interact_was_disabled_before_transition: bool = false
 
 
 func _ready() -> void:
+	add_to_group("mobile_overlay")
 
 	set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT
@@ -83,6 +84,8 @@ func _ready() -> void:
 	InterfaceManager.ui_closed.connect(_on_ui_closed)
 
 	_reset_joystick()
+	
+	apply_buttons_opacity()
 
 
 # Управление мобильным вводом во время перехода.
@@ -264,3 +267,17 @@ func _on_ui_closed() -> void:
 
 	if not _transition_input_locked:
 		show()
+
+func apply_buttons_opacity() -> void:
+
+	var opacity := clampf(
+		SettingsManager.mobile_buttons_opacity,
+		0.0,
+		1.0
+	)
+
+	joystick.modulate.a = opacity
+	joystick_knob.modulate.a = opacity
+
+	pause_button.modulate.a = opacity
+	interact_button.modulate.a = opacity

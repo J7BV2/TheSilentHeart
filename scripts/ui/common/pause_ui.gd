@@ -47,10 +47,14 @@ func _on_continue_pressed() -> void:
 	InterfaceManager.close_ui()
 
 
-# Заглушка настроек.
+# настройки.
 func _on_settings_pressed() -> void:
 
-	print("Настройки пока не реализованы")
+	var main := get_tree().get_first_node_in_group("main")
+
+	if main != null and main.has_method("open_settings"):
+
+		main.open_settings()
 
 
 # Возврат в главное меню.
@@ -74,6 +78,8 @@ func _on_exit_pressed() -> void:
 
 # Повторное нажатие Escape закрывает паузу.
 func _unhandled_input(event: InputEvent) -> void:
+	if InterfaceManager.current_ui != self:
+		return
 
 	if event.is_action_pressed(&"ui_cancel"):
 

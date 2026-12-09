@@ -36,15 +36,15 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	music_player_a = AudioStreamPlayer.new()
+	music_player_a.bus = "Ambient"
 	music_player_a.name = "MusicPlayerA"
-	music_player_a.bus = "Master"
 	music_player_a.process_mode = Node.PROCESS_MODE_ALWAYS
 	music_player_a.volume_db = -60.0
 	add_child(music_player_a)
 
 	music_player_b = AudioStreamPlayer.new()
+	music_player_b.bus = "Ambient"
 	music_player_b.name = "MusicPlayerB"
-	music_player_b.bus = "Master"
 	music_player_b.process_mode = Node.PROCESS_MODE_ALWAYS
 	music_player_b.volume_db = -60.0
 	add_child(music_player_b)
@@ -287,8 +287,8 @@ func play_sound(sound_id: StringName) -> void:
 		return
 
 	var player := AudioStreamPlayer.new()
+	player.bus = "SFX"
 	player.stream = stream
-	player.bus = "Master"
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	add_child(player)
@@ -321,7 +321,7 @@ func play_loop(
 	var player := AudioStreamPlayer.new()
 	player.name = String(loop_id)
 	player.stream = stream
-	player.bus = "Master"
+	player.bus = "SFX"
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	add_child(player)

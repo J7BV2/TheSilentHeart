@@ -23,6 +23,7 @@ InterfaceManager="*res://scripts/systems/interface_manager.gd"
 ItemRegistry="*res://scripts/systems/item_registry.gd"
 FireplaceState="*res://scripts/systems/fireplace_state.gd"
 AudioManager="*res://scripts/audio/AudioManager.gd"
+SettingsManager="*res://scripts/systems/settings_manager.gd"
 
 [display]
 
