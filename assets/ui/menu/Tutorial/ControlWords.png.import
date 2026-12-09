@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlni4bkct5rp2"
-path="res://.godot/imported/Shadow.png-c4976e281dfc43d3355bde8a1fb982c4.ctex"
+uid="uid://dwi4v6cr1j1f5"
+path="res://.godot/imported/ControlWords.png-55349a319f78331f4b788bbf3e90aae4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/interactables/fireplace/Shadow.png"
-dest_files=["res://.godot/imported/Shadow.png-c4976e281dfc43d3355bde8a1fb982c4.ctex"]
+source_file="res://assets/ui/menu/Tutorial/ControlWords.png"
+dest_files=["res://.godot/imported/ControlWords.png-55349a319f78331f4b788bbf3e90aae4.ctex"]
 
 [params]
 

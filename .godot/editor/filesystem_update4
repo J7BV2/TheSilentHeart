@@ -1,17 +1,13 @@
 res://default_env.tres
-res://scenes/main/Main_Menu.tscn
-res://shaders/ui/bed_blur.gdshader
-res://assets/materials/dark_wooden_planks.tres
-res://assets/materials/snow.tres
-res://assets/materials/wood_classic.tres
-res://resoursces/audio/level_music_config.tres
-res://resoursces/audio/sounds_config.tres
 res://scenes/main/Main.tscn
+res://shaders/ui/bed_blur.gdshader
+res://scenes/main/Main_Menu.tscn
 res://scenes/player/Player.tscn
 res://scenes/game/Game_Session.tscn
 res://scenes/ui/interactables/Bed.tscn
 res://scenes/ui/items/ItemInspection.tscn
 res://scenes/game/levels/Game_House.tscn
+res://scenes/game/levels/Game_Outside.tscn
 res://scenes/ui/interactables/FireplaceAdd.tscn
 res://scenes/ui/interactables/FireplaceMelt.tscn
 res://scenes/ui/interactables/Action.tscn
@@ -23,3 +19,6 @@ res://scenes/ui/interactables/ActionBlack.tscn
 res://scenes/ui/player/Hint.tscn
 res://scenes/ui/menu/Results.tscn
 res://scenes/ui/player/MobileOverlay.tscn
+res://scenes/ui/interactables/Sign.tscn
+res://scenes/ui/menu/Tutorial.tscn
+res://scenes/ui/menu/GameMode.tscn

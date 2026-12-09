@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmt66d5gqgi6k"
-path="res://.godot/imported/Shadow.png-cbdf91be9a6fdca7f589d84df58b222c.ctex"
+uid="uid://yym7p1mb3bxu"
+path="res://.godot/imported/TutorialButtonPressed.png-83ebe679a57727ccb8bc363c30d1d2bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/interactables/axe_grinder/Shadow.png"
-dest_files=["res://.godot/imported/Shadow.png-cbdf91be9a6fdca7f589d84df58b222c.ctex"]
+source_file="res://assets/ui/menu/GameMode/TutorialButtonPressed.png"
+dest_files=["res://.godot/imported/TutorialButtonPressed.png-83ebe679a57727ccb8bc363c30d1d2bc.ctex"]
 
 [params]
 

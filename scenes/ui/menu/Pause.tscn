@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://c8cqcbgwoyi8b"]
+[gd_scene load_steps=22 format=3 uid="uid://c8cqcbgwoyi8b"]
 
 [ext_resource type="Script" uid="uid://c0kml6p0qufa4" path="res://scripts/ui/common/pause_ui.gd" id="1_j4j8f"]
 [ext_resource type="Texture2D" uid="uid://bpwhncv6ytbgy" path="res://assets/ui/menu/Pause/Label.png" id="2_48rqd"]
@@ -37,6 +37,15 @@ texture = ExtResource("2_viuvj")
 texture = ExtResource("3_j4j8f")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wk17l"]
+texture = ExtResource("4_wwby5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b8mbx"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xn80v"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkgvd"]
 texture = ExtResource("4_wwby5")
 
 [node name="Pause" type="Control"]
@@ -94,11 +103,23 @@ text = "Настройки"
 [node name="ExitButton" type="Button" parent="CenterContainer/Window"]
 layout_mode = 1
 offset_left = 505.0
-offset_top = 85.0
+offset_top = 189.0
 offset_right = 896.0
-offset_bottom = 157.0
+offset_bottom = 261.0
 theme_override_font_sizes/font_size = 25
 theme_override_styles/hover = SubResource("StyleBoxTexture_1a4rh")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8o22i")
 theme_override_styles/normal = SubResource("StyleBoxTexture_wk17l")
 text = "Выход"
+
+[node name="HelpButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 86.0
+offset_right = 895.0
+offset_bottom = 158.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/hover = SubResource("StyleBoxTexture_b8mbx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xn80v")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lkgvd")
+text = "Помощь"

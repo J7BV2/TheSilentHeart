@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bvr3wwnlidi2n"]
+[gd_scene load_steps=16 format=3 uid="uid://bvr3wwnlidi2n"]
 
 [ext_resource type="Texture2D" uid="uid://df7msx3al4n0b" path="res://assets/ui/player/movement/Joy.png" id="1_68tce"]
 [ext_resource type="Script" uid="uid://ba3g0gupl7lw" path="res://scripts/ui/player/mobile_overlay_ui.gd" id="1_e2wkv"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://kosg4riqr455" path="res://assets/ui/player/movement/PauseButton.png" id="4_e2wkv"]
 [ext_resource type="Texture2D" uid="uid://cr3q8e2jctvyg" path="res://assets/ui/player/movement/InteractButtonPressed.png" id="6_e2wkv"]
 [ext_resource type="Texture2D" uid="uid://c382l1ql76f3r" path="res://assets/ui/player/movement/InteractButton.png" id="7_jjjhg"]
+[ext_resource type="Texture2D" uid="uid://bp3ce23mxprys" path="res://assets/ui/player/movement/HelpButtonPressed.png" id="8_7wqyy"]
+[ext_resource type="Texture2D" uid="uid://dyuty4b13j8bi" path="res://assets/ui/player/movement/HelpButtonNormal.png" id="9_u52be"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_68tce"]
 texture = ExtResource("3_2lk35")
@@ -19,6 +21,12 @@ texture = ExtResource("6_e2wkv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u52be"]
 texture = ExtResource("7_jjjhg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y0wsj"]
+texture = ExtResource("8_7wqyy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kdd8"]
+texture = ExtResource("9_u52be")
 
 [node name="MobileOverlay" type="Control"]
 layout_mode = 3
@@ -82,3 +90,20 @@ offset_right = -39.0
 offset_bottom = 706.0
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7wqyy")
 theme_override_styles/normal = SubResource("StyleBoxTexture_u52be")
+
+[node name="CenterContainer3" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LeftWindow" type="Control" parent="CenterContainer3"]
+layout_mode = 2
+
+[node name="HelpButton" type="Button" parent="CenterContainer3/LeftWindow"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 14.0
+offset_right = 162.0
+offset_bottom = 94.0
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y0wsj")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kdd8")

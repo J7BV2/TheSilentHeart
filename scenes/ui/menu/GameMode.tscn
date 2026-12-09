@@ -1,0 +1,139 @@
+[gd_scene load_steps=25 format=3 uid="uid://cd10itjlumg40"]
+
+[ext_resource type="Texture2D" uid="uid://c164vw8gd4vek" path="res://assets/ui/menu/GameMode/Background.png" id="1_xfwny"]
+[ext_resource type="Texture2D" uid="uid://dovgoc2y4ul0u" path="res://assets/ui/menu/GameMode/ModeButtonFocus.png" id="2_g8bhs"]
+[ext_resource type="Texture2D" uid="uid://rhwlwubcfyh3" path="res://assets/ui/menu/GameMode/ModeButtonPressed.png" id="3_k8ubt"]
+[ext_resource type="Texture2D" uid="uid://dksuy4jdvarjb" path="res://assets/ui/menu/GameMode/ModeButton.png" id="4_o8s42"]
+[ext_resource type="Texture2D" uid="uid://yym7p1mb3bxu" path="res://assets/ui/menu/GameMode/TutorialButtonPressed.png" id="5_jrl0h"]
+[ext_resource type="Texture2D" uid="uid://drjoqxi8wyb55" path="res://assets/ui/menu/GameMode/TutorialButton.png" id="6_w1ih8"]
+[ext_resource type="Texture2D" uid="uid://p72sogf3j6si" path="res://assets/ui/interactables/bed/confirm_buttonFocus.png" id="7_fopyp"]
+[ext_resource type="Texture2D" uid="uid://n1fhc4aoc2f1" path="res://assets/ui/interactables/bed/confirm_buttonPressed.png" id="8_6q5nb"]
+[ext_resource type="Texture2D" uid="uid://dkt0uvc1rbeua" path="res://assets/ui/interactables/bed/confirm_buttonNormal.png" id="9_b0n7v"]
+[ext_resource type="Texture2D" uid="uid://cbbrd0vnwuv8b" path="res://assets/ui/interactables/bed/small_buttonFocus.png" id="10_o8fo7"]
+[ext_resource type="Texture2D" uid="uid://buhurb1ahpkgm" path="res://assets/ui/interactables/bed/small_buttonPressed.png" id="11_f2mva"]
+[ext_resource type="Texture2D" uid="uid://bthuddqloxooh" path="res://assets/ui/interactables/bed/small_buttonNormal.png" id="12_bxp1w"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knxof"]
+texture = ExtResource("2_g8bhs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qyahk"]
+texture = ExtResource("3_k8ubt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qx4xc"]
+texture = ExtResource("4_o8s42")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_masan"]
+texture = ExtResource("5_jrl0h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pvf3"]
+texture = ExtResource("6_w1ih8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rm0b5"]
+texture = ExtResource("7_fopyp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e37wm"]
+texture = ExtResource("7_fopyp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfsjx"]
+texture = ExtResource("8_6q5nb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_js42e"]
+texture = ExtResource("9_b0n7v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m8u86"]
+texture = ExtResource("10_o8fo7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bip0c"]
+texture = ExtResource("11_f2mva")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_60h8d"]
+texture = ExtResource("12_bxp1w")
+
+[node name="GameMode" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="CenterContainer/Window"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -454.0
+offset_top = -272.5
+offset_right = 454.0
+offset_bottom = 272.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xfwny")
+
+[node name="UnlimitedModeButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -281.0
+offset_top = -119.0
+offset_right = -126.0
+offset_bottom = 36.0
+theme_override_styles/hover = SubResource("StyleBoxTexture_knxof")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qyahk")
+theme_override_styles/normal = SubResource("StyleBoxTexture_qx4xc")
+
+[node name="OnedayModeButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = -119.0
+offset_right = 280.0
+offset_bottom = 36.0
+theme_override_styles/hover = SubResource("StyleBoxTexture_knxof")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qyahk")
+theme_override_styles/normal = SubResource("StyleBoxTexture_qx4xc")
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -97.0
+offset_top = 113.0
+offset_right = -47.0
+offset_bottom = 163.0
+theme_override_styles/pressed = SubResource("StyleBoxTexture_masan")
+theme_override_styles/normal = SubResource("StyleBoxTexture_8pvf3")
+
+[node name="ConfirmButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -125.0
+offset_top = 186.0
+offset_right = 126.0
+offset_bottom = 233.0
+theme_override_styles/focus = SubResource("StyleBoxTexture_rm0b5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e37wm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sfsjx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_js42e")
+text = "Подтвердить"
+
+[node name="CancelButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 1
+offset_left = 730.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_m8u86")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bip0c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_60h8d")
+text = "X"

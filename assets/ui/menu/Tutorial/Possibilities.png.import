@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drjloeaalbyhu"
-path="res://.godot/imported/UI_Fireplace.png-9de51f056b907ad7dfa2f2916b8ca39f.ctex"
+uid="uid://bxy8jf44pcfsm"
+path="res://.godot/imported/Possibilities.png-846517c1c1acb2297de0b9a161857ef8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/interactables/fireplace/UI_Fireplace.png"
-dest_files=["res://.godot/imported/UI_Fireplace.png-9de51f056b907ad7dfa2f2916b8ca39f.ctex"]
+source_file="res://assets/ui/menu/Tutorial/Possibilities.png"
+dest_files=["res://.godot/imported/Possibilities.png-846517c1c1acb2297de0b9a161857ef8.ctex"]
 
 [params]
 

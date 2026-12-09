@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3 uid="uid://d1d62pe3vuu4p"]
+
+[ext_resource type="Texture2D" uid="uid://b88uqayul0mul" path="res://assets/ui/menu/Tutorial/Shadow.png" id="1_clyq7"]
+[ext_resource type="Texture2D" uid="uid://cbbrd0vnwuv8b" path="res://assets/ui/interactables/bed/small_buttonFocus.png" id="2_786jb"]
+[ext_resource type="Texture2D" uid="uid://dgp8kvmxs51kt" path="res://assets/ui/menu/Tutorial/Introduction.png" id="2_hietb"]
+[ext_resource type="Texture2D" uid="uid://buhurb1ahpkgm" path="res://assets/ui/interactables/bed/small_buttonPressed.png" id="3_ttq36"]
+[ext_resource type="Texture2D" uid="uid://lwhiubkv1hp6" path="res://assets/ui/menu/Tutorial/Survival.png" id="3_yx8yx"]
+[ext_resource type="Texture2D" uid="uid://bw0jmjraw3qwy" path="res://assets/ui/menu/Tutorial/Control.png" id="4_eluop"]
+[ext_resource type="Texture2D" uid="uid://bthuddqloxooh" path="res://assets/ui/interactables/bed/small_buttonNormal.png" id="4_y61sv"]
+[ext_resource type="Texture2D" uid="uid://crvm34xmt52y0" path="res://assets/ui/menu/Tutorial/Hud.png" id="5_3p3ek"]
+[ext_resource type="Texture2D" uid="uid://bxy8jf44pcfsm" path="res://assets/ui/menu/Tutorial/Possibilities.png" id="6_0ml0h"]
+[ext_resource type="Texture2D" uid="uid://rrb8qjhic2hg" path="res://assets/ui/menu/Tutorial/UnlimitedMode.png" id="7_xe0rq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xyyw3"]
+texture = ExtResource("2_786jb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wablj"]
+texture = ExtResource("3_ttq36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hietb"]
+texture = ExtResource("4_y61sv")
+
+[node name="Tutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="CenterContainer/Window"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -262.5
+offset_top = -237.0
+offset_right = 262.5
+offset_bottom = 237.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_clyq7")
+
+[node name="IntroductionButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -421.0
+offset_top = -176.0
+offset_right = -280.0
+offset_bottom = -147.0
+icon = ExtResource("2_hietb")
+
+[node name="SurvivalButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -421.0
+offset_top = -127.0
+offset_right = -256.0
+offset_bottom = -98.0
+icon = ExtResource("3_yx8yx")
+
+[node name="ControlButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -419.0
+offset_top = -78.0
+offset_right = -251.0
+offset_bottom = -46.0
+icon = ExtResource("4_eluop")
+
+[node name="HudButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -421.0
+offset_top = -30.0
+offset_right = -197.0
+offset_bottom = 3.0
+icon = ExtResource("5_3p3ek")
+
+[node name="PossibilitiesButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -420.0
+offset_top = 20.0
+offset_right = -233.0
+offset_bottom = 46.0
+icon = ExtResource("6_0ml0h")
+
+[node name="UnlimitedModeButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -420.0
+offset_top = 69.0
+offset_right = -124.0
+offset_bottom = 101.0
+icon = ExtResource("7_xe0rq")
+
+[node name="CancelButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 1
+offset_left = 730.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_xyyw3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wablj")
+theme_override_styles/normal = SubResource("StyleBoxTexture_hietb")
+text = "X"

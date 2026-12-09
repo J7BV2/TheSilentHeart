@@ -20,10 +20,10 @@
 [ext_resource type="Material" uid="uid://cefw77ryu5lpc" path="res://assets/materials/tree_atlas.tres" id="15_sifkl"]
 [ext_resource type="Script" uid="uid://car4cwmfgf4bb" path="res://scripts/interactables/Game_Outside/chopping_log.gd" id="16_46t1j"]
 [ext_resource type="Script" uid="uid://bjo0k4lhg16jf" path="res://scripts/interactables/Game_Outside/woodshed.gd" id="17_sifkl"]
-[ext_resource type="PackedScene" uid="uid://db0uydt6j4120" path="res://assets/models/Buttons/Go_for_resourses_sign.glb" id="18_phcn2"]
+[ext_resource type="PackedScene" uid="uid://cimfoncim73u1" path="res://assets/models/Buttons/Go_for_resourses_sign.glb" id="18_phcn2"]
 [ext_resource type="Resource" uid="uid://csmsh1rrj3ek5" path="res://resoursces/items/log.tres" id="19_s5gnc"]
 [ext_resource type="Script" uid="uid://chha8s8qlp1wj" path="res://scripts/items/item_spawn_point.gd" id="22_3bag7"]
-[ext_resource type="Script" uid="uid://6a1pbaahq2q7" path="res://scripts/interactables/Game_Outside/Sign.gd" id="23_ktk5y"]
+[ext_resource type="Script" uid="uid://6a1pbaahq2q7" path="res://scripts/interactables/Game_Outside/sign.gd" id="23_ktk5y"]
 [ext_resource type="Resource" uid="uid://d3nw245tubc34" path="res://resoursces/items/tinder.tres" id="23_phcn2"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e7b0"]
@@ -84,7 +84,7 @@ radius = 0.560547
 size = Vector3(1.67395, 1.56769, 0.765808)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_phcn2"]
-size = Vector3(0.913574, 3.91641, 2.87405)
+size = Vector3(0.913574, 3.91641, 3.30012)
 
 [node name="Game_Outside" type="Node3D"]
 script = ExtResource("1_12krm")
@@ -145,7 +145,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07426, 1.23145, -0.915658)
 shape = SubResource("BoxShape3D_7e7b0")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="World/House_outside/StaticHouse"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.400548, -0.600913, 1.5994)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.400548, -0.607388, 1.67345)
 shape = SubResource("ConvexPolygonShape3D_vs6gy")
 
 [node name="Chopping_log" parent="World" instance=ExtResource("3_uwe3p")]
@@ -330,9 +330,9 @@ shape = SubResource("BoxShape3D_xnflh")
 
 [node name="Sign" type="Node3D" parent="World"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.41505, 8.93169, 7.88194)
-visible = false
 
 [node name="Go_for_resourses_sign" parent="World/Sign" instance=ExtResource("18_phcn2")]
+transform = Transform3D(0.763548, 0, -0.645751, 0, 1, 0, 0.645751, 0, 0.763548, 0.197044, -2.77104, 0.0407162)
 
 [node name="Interactables" type="Node3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.80867, 7.47144, -2.33178)
@@ -371,13 +371,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1065, 0, -7.15256e-07)
 script = ExtResource("23_ktk5y")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Sign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0432129, 0.0876007, 0.406784)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0432129, 0.0876007, 1.28712)
 shape = SubResource("BoxShape3D_phcn2")
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 
 [node name="FromHouse" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.28342, 8.51655, -1.53428)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.28342, 7.69498, -1.53428)
 
 [node name="ItemSpawnPoints" type="Node3D" parent="."]
 

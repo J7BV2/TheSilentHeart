@@ -56,7 +56,7 @@ func setup(payload: Variant) -> void:
 	if payload is Dictionary:
 
 		action_text = str(
-			payload.get("text", "Действие")
+			payload.get("text", "")
 		)
 
 		duration_seconds = maxf(

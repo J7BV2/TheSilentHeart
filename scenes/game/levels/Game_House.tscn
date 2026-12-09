@@ -508,7 +508,7 @@ shape = SubResource("BoxShape3D_bhjip")
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -1.86747, 0.304694, -1.13169)
 
 [node name="FromOutside" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.11848, 0.307)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.335015, 0.358429)
 
 [node name="ItemSpawnPoints" type="Node3D" parent="."]
 
