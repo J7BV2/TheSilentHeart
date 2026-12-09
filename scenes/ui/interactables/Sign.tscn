@@ -1,5 +1,6 @@
-[gd_scene load_steps=26 format=3 uid="uid://dcks15oycs46r"]
+[gd_scene load_steps=27 format=3 uid="uid://dcks15oycs46r"]
 
+[ext_resource type="Script" uid="uid://cw5msvxedmew" path="res://scripts/ui/game_outside/sign_ui.gd" id="1_bktj3"]
 [ext_resource type="Texture2D" uid="uid://blusa5wka776m" path="res://assets/ui/interactables/sign/Background.png" id="1_wjpl8"]
 [ext_resource type="Texture2D" uid="uid://c2y6uyhkq2mwn" path="res://assets/ui/interactables/bed/arrow_buttonFocus.png" id="2_bktj3"]
 [ext_resource type="Texture2D" uid="uid://c84h07cnnf2ip" path="res://assets/ui/interactables/bed/arrow_buttonPressed.png" id="3_iad0p"]
@@ -66,6 +67,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_bktj3")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1

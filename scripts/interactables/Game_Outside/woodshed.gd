@@ -1,3 +1,4 @@
+class_name Woodshed
 extends Interactable
 
 const ITEM_INSPECTION_SCENE: PackedScene = preload(
@@ -141,6 +142,34 @@ func interact(actor: Node) -> void:
 		". Осталось: ",
 		TOTAL_LOGS - taken_count - 1
 	)
+
+
+func deposit_logs(amount: int) -> int:
+
+	if amount <= 0:
+		return 0
+
+	var taken_count := ItemRegistry.get_harvested_count(
+		source_id
+	)
+
+	var current_count := TOTAL_LOGS - taken_count
+
+	var free_capacity := TOTAL_LOGS - current_count
+
+	var accepted := mini(amount, free_capacity)
+
+	if accepted <= 0:
+		return 0
+
+	ItemRegistry.set_harvested_count(
+		source_id,
+		taken_count - accepted
+	)
+
+	_refresh_logs()
+
+	return accepted
 
 
 # Восстанавливаем видимость всех 27 поленьев.

@@ -26,6 +26,7 @@ var is_dead: bool = false
 # после обычного течения времени или перемотки.
 var batch_start_health: float = MAX_HEALTH
 var batch_minutes: int = 0
+var expedition_protection: bool = false
 
 
 func _ready() -> void:
@@ -71,6 +72,9 @@ func _get_location_id() -> StringName:
 
 # Обработка одной игровой минуты.
 func _on_minute_processed(heat_percent: int) -> void:
+
+	if expedition_protection:
+		return
 
 	if batch_minutes == 0:
 		batch_start_health = current_health
@@ -165,3 +169,11 @@ func reset_for_new_game() -> void:
 		previous,
 		0
 	)
+
+
+func set_expedition_protection(enabled: bool) -> void:
+
+	expedition_protection = enabled
+
+	batch_minutes = 0
+	batch_start_health = current_health

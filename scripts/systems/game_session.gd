@@ -13,6 +13,10 @@ const RESULTS_SCENE: PackedScene = preload(
 	"res://scenes/ui/menu/Results.tscn"
 )
 
+@onready var scavenging_manager: ScavengingManager = (
+	$ScavengingManager
+)
+
 @onready var location_transition: LocationTransitionController = (
 	$LocationTransition
 )
@@ -218,6 +222,9 @@ func _show_results(won: bool) -> void:
 		return
 
 	result_shown = true
+
+	# Завершаем поход и снимаем защиту HP.
+	scavenging_manager.cancel_expedition()
 
 	print("[GameSession] Завершение игры. Победа: ", won)
 

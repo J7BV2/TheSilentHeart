@@ -350,3 +350,11 @@ func _apply_time_progress(value: float) -> void:
 		time_label.text = (
 			action_time_manager.get_time_string()
 		)
+
+
+# Изменение сообщения во время действия.
+func set_action_message(message: String) -> void:
+
+	if action_label != null:
+
+		action_label.text = message
