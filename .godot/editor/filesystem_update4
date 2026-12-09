@@ -1,7 +1,10 @@
 res://default_env.tres
 res://scenes/main/Main.tscn
 res://shaders/ui/bed_blur.gdshader
-res://scripts/systems/main.gd
+res://scripts/player/components/camera_controller.gd
+res://scripts/ui/player/mobile_overlay_ui.gd
+res://scripts/player/Player.gd
+res://scripts/systems/interface_manager.gd
 res://scenes/main/Main_Menu.tscn
 res://scenes/player/Player.tscn
 res://scenes/game/Game_Session.tscn

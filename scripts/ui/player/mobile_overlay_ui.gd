@@ -26,6 +26,21 @@ const JOYSTICK_RADIUS_FACTOR := 0.34
 @onready var interact_button: Button = \
 	$CenterContainer2/RightWindow/InteractButton
 
+@onready var right_container: Control = (
+	$CenterContainer2
+)
+
+@onready var right_window: Control = (
+	$CenterContainer2/RightWindow
+)
+
+@onready var left_container: Control = (
+	$CenterContainer3
+)
+
+@onready var left_window: Control = (
+	$CenterContainer3/LeftWindow
+)
 
 var joystick_touch_index := -1
 
@@ -239,4 +254,5 @@ func _on_ui_opened() -> void:
 
 func _on_ui_closed() -> void:
 
-	show()
+	if not _transition_input_locked:
+		show()

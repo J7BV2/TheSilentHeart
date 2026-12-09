@@ -95,6 +95,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func enable_mobile_controls() -> void:
 
+	# На мобильной платформе курсор должен оставаться свободным.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 	if is_instance_valid(mobile_overlay):
 		return
 
