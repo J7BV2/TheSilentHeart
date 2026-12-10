@@ -45,6 +45,12 @@ func _ready() -> void:
 	unlimited_button.button_group = mode_button_group
 	one_day_button.button_group = mode_button_group
 
+	# Кнопка обучения работает как переключатель.
+	tutorial_button.toggle_mode = true
+
+	# По умолчанию обучение выключено.
+	tutorial_button.button_pressed = false
+
 	# По умолчанию выбран режим одного дня.
 	one_day_button.button_pressed = true
 
@@ -64,9 +70,6 @@ func _ready() -> void:
 	cancel_button.pressed.connect(
 		_on_cancel_pressed
 	)
-
-	# Обучение пока недоступно.
-	tutorial_button.disabled = true
 
 
 # --------------------------------------------------
@@ -100,7 +103,10 @@ func _on_confirm_pressed() -> void:
 
 	if main.has_method("start_game"):
 
-		main.start_game(selected_mode)
+		main.start_game(
+			selected_mode,
+			tutorial_button.button_pressed
+		)
 
 
 # --------------------------------------------------

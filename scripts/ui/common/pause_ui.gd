@@ -15,6 +15,14 @@ extends Control
 	) as Label
 )
 
+const TUTORIAL_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Tutorial.tscn"
+)
+
+@onready var help_button: Button = (
+	$CenterContainer/Window/HelpButton
+)
+
 func _ready() -> void:
 
 	# Меню работает во время паузы.
@@ -32,6 +40,10 @@ func _ready() -> void:
 
 	settings_button.pressed.connect(
 		_on_settings_pressed
+	)
+
+	help_button.pressed.connect(
+		_on_help_pressed
 	)
 
 	exit_button.pressed.connect(
@@ -107,4 +119,11 @@ func _update_game_mode_label() -> void:
 
 	game_mode_label.text = (
 		session.get_mode_display_text()
+	)
+
+
+func _on_help_pressed() -> void:
+
+	InterfaceManager.push_ui(
+		TUTORIAL_SCENE
 	)

@@ -150,7 +150,9 @@ func push_ui(scene: PackedScene) -> void:
 
 ## 7.3. Добавление pop_ui()
 
-func pop_ui() -> void:
+func pop_ui(
+	restore_mouse_capture: bool = false
+) -> void:
 
 	if not is_instance_valid(current_ui):
 		return
@@ -178,4 +180,4 @@ func pop_ui() -> void:
 	# полностью закрываем интерфейс.
 	current_ui = null
 
-	close_ui(false)
+	close_ui(restore_mouse_capture)

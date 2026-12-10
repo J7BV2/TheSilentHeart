@@ -43,7 +43,8 @@ func _ready() -> void:
 
 func _show_scene(
 	scene: PackedScene,
-	selected_mode: StringName = &"one_day"
+	selected_mode: StringName = &"one_day",
+	show_tutorial_on_start: bool = false
 ) -> void:
 
 	for child in scene_container.get_children():
@@ -60,6 +61,10 @@ func _show_scene(
 
 		session.mobile_controls_enabled = is_mobile_platform
 		session.game_mode = selected_mode
+
+		session.show_tutorial_on_start = (
+			show_tutorial_on_start
+		)
 
 	scene_container.add_child(instance)
 
@@ -103,27 +108,25 @@ func open_settings() -> void:
 			preload("res://scenes/ui/menu/Settings.tscn")
 		)
 
-func start_game(selected_mode: StringName = &"one_day") -> void:
+func start_game(
+	selected_mode: StringName = &"one_day",
+	show_tutorial_on_start: bool = false
+) -> void:
 
-	# Проверяем выбранный режим.
 	if (
 		selected_mode != &"one_day"
 		and selected_mode != &"endless"
 	):
 		selected_mode = &"one_day"
 
-	# Закрываем окно выбора режима или результатов.
 	if is_instance_valid(InterfaceManager.current_ui):
-
 		InterfaceManager.close_ui()
 
-	# Захватываем мышь.
 	if not DisplayServer.is_touchscreen_available():
-
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	# Запускаем игру с выбранным режимом.
 	_show_scene(
 		GAME_SESSION,
-		selected_mode
+		selected_mode,
+		show_tutorial_on_start
 	)

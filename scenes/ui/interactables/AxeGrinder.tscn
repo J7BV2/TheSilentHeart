@@ -29,13 +29,13 @@ texture = ExtResource("5_3fu7w")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pf62f"]
 texture = ExtResource("6_8bykj")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xhdd7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cb51w"]
 texture = ExtResource("7_r7drb")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_swrjn"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1htxp"]
 texture = ExtResource("8_rbgs0")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdipf"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdr3q"]
 texture = ExtResource("9_52ptt")
 
 [node name="AxeGrinder" type="Control"]
@@ -90,14 +90,14 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pf62f")
 text = "Подтвердить"
 
 [node name="CancelButton" type="Button" parent="CenterContainer/Window"]
-layout_mode = 1
-offset_left = 809.0
-offset_top = 469.0
-offset_right = 893.0
-offset_bottom = 512.0
-theme_override_styles/hover = SubResource("StyleBoxTexture_xhdd7")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_swrjn")
-theme_override_styles/normal = SubResource("StyleBoxTexture_bdipf")
+offset_left = 730.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_cb51w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1htxp")
+theme_override_styles/normal = SubResource("StyleBoxTexture_cdr3q")
 text = "X"
 
 [node name="LabelPromt" type="Label" parent="CenterContainer/Window"]

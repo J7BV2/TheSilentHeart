@@ -15,6 +15,10 @@ const MOBILE_OVERLAY_SCENE: PackedScene = preload(
 	"res://scenes/ui/player/MobileOverlay.tscn"
 )
 
+const TUTORIAL_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Tutorial.tscn"
+)
+
 @onready var inventory: PlayerInventory = $InventoryComponent
 @onready var inventory_hud: InventoryHUD = $CanvasLayer/Inventory
 @onready var item_dropper: ItemDropper = $ItemDropper
@@ -120,6 +124,10 @@ func enable_mobile_controls() -> void:
 		_open_pause_menu
 	)
 
+	mobile_overlay.tutorial_pressed.connect(
+		_open_tutorial
+	)
+
 	# Подключаем взаимодействие.
 	mobile_overlay.interact_pressed.connect(
 		_on_mobile_interact_pressed
@@ -140,3 +148,13 @@ func _on_mobile_interact_pressed() -> void:
 		return
 
 	interactor.try_interact(self)
+
+
+func _open_tutorial() -> void:
+
+	if is_instance_valid(InterfaceManager.current_ui):
+		return
+
+	InterfaceManager.push_ui(
+		TUTORIAL_SCENE
+	)

@@ -90,12 +90,12 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_rhmeh")
 text = "Подтвердить"
 
 [node name="CancelButton" type="Button" parent="CenterContainer/Window"]
-layout_mode = 1
-offset_left = 809.0
-offset_top = 469.0
-offset_right = 893.0
-offset_bottom = 512.0
-theme_override_styles/hover = SubResource("StyleBoxTexture_sw2bd")
+offset_left = 730.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_sw2bd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vivp0")
 theme_override_styles/normal = SubResource("StyleBoxTexture_idliy")
 text = "X"

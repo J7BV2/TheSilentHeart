@@ -13,6 +13,10 @@ const RESULTS_SCENE: PackedScene = preload(
 	"res://scenes/ui/menu/Results.tscn"
 )
 
+const TUTORIAL_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Tutorial.tscn"
+)
+
 @onready var scavenging_manager: ScavengingManager = (
 	$ScavengingManager
 )
@@ -54,6 +58,7 @@ var is_advancing_day: bool = false
 var current_level: GameLevel
 var result_shown: bool = false
 var mobile_controls_enabled: bool = false
+var show_tutorial_on_start: bool = false
 
 func _ready() -> void:
 
@@ -96,6 +101,13 @@ func _ready() -> void:
 		)
 
 	change_location(HOUSE_SCENE, &"PlayerStart")
+
+	# Открываем обучение после создания игровой сессии.
+	if show_tutorial_on_start:
+
+		call_deferred(
+			"_open_initial_tutorial"
+		)
 
 
 func _on_player_died() -> void:
@@ -395,3 +407,13 @@ func get_mode_display_text() -> String:
 		return "БЕСКОНЕЧНЫЙ РЕЖИМ — ДЕНЬ %d" % day_number
 
 	return "РЕЖИМ: ОДИН ДЕНЬ"
+
+
+func _open_initial_tutorial() -> void:
+
+	if not is_inside_tree():
+		return
+
+	InterfaceManager.push_ui(
+		TUTORIAL_SCENE
+	)

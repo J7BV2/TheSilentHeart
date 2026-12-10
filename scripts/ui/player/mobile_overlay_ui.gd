@@ -5,6 +5,7 @@ extends Control
 signal move_vector_changed(value: Vector2)
 signal pause_pressed
 signal interact_pressed
+signal tutorial_pressed
 
 
 const DEADZONE := 0.12
@@ -42,6 +43,10 @@ const JOYSTICK_RADIUS_FACTOR := 0.34
 	$CenterContainer3/LeftWindow
 )
 
+@onready var help_button: Button = (
+	$CenterContainer3/LeftWindow/HelpButton
+)
+
 var joystick_touch_index := -1
 
 # Состояние блокировки мобильного управления.
@@ -57,6 +62,10 @@ func _ready() -> void:
 
 	set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT
+	)
+
+	help_button.pressed.connect(
+		_on_tutorial_pressed
 	)
 
 	# Все контейнеры должны пропускать касания.
@@ -279,5 +288,11 @@ func apply_buttons_opacity() -> void:
 	joystick.modulate.a = opacity
 	joystick_knob.modulate.a = opacity
 
+	help_button.modulate.a = opacity
 	pause_button.modulate.a = opacity
 	interact_button.modulate.a = opacity
+
+
+func _on_tutorial_pressed() -> void:
+
+	tutorial_pressed.emit()
