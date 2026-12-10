@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dksuy4jdvarjb"
-path="res://.godot/imported/ModeButton.png-f3bbd5fedd93a5936908703d4c00ceb2.ctex"
+uid="uid://rcgn8b7rhawe"
+path="res://.godot/imported/OneDayModeButtonPressed.png-3c1ff85786bb6cefa99708265463628f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/menu/GameMode/ModeButton.png"
-dest_files=["res://.godot/imported/ModeButton.png-f3bbd5fedd93a5936908703d4c00ceb2.ctex"]
+source_file="res://assets/ui/menu/GameMode/OneDayModeButtonPressed.png"
+dest_files=["res://.godot/imported/OneDayModeButtonPressed.png-3c1ff85786bb6cefa99708265463628f.ctex"]
 
 [params]
 

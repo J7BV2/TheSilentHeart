@@ -1,8 +1,6 @@
 extends Control
 
 
-const BACKGROUND_PATH := "res://assets/ui/menu/Settings/Background.png"
-
 const RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(1280, 720),
 	Vector2i(1600, 900),
@@ -10,405 +8,311 @@ const RESOLUTIONS: Array[Vector2i] = [
 ]
 
 
-var tabs: TabContainer
-var window: Control
+@onready var tabs: TabContainer = $CenterContainer/Window/ContentMargin/Layout/Tabs
+
+@onready var audio_tab: Control = $CenterContainer/Window/ContentMargin/Layout/Tabs/AudioTab
+@onready var display_tab: Control = $CenterContainer/Window/ContentMargin/Layout/Tabs/DisplayTab
+@onready var pc_controls_tab: Control = $CenterContainer/Window/ContentMargin/Layout/Tabs/PCControlsTab
+@onready var mobile_controls_tab: Control = $CenterContainer/Window/ContentMargin/Layout/Tabs/MobileControlsTab
+
+@onready var ambient_volume_slider: HSlider = $CenterContainer/Window/ContentMargin/Layout/Tabs/AudioTab/AmbientVolumeSlider
+@onready var ambient_muted_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/AudioTab/AmbientMutedCheck
+@onready var sounds_volume_slider: HSlider = $CenterContainer/Window/ContentMargin/Layout/Tabs/AudioTab/SoundsVolumeSlider
+@onready var sounds_muted_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/AudioTab/SoundsMutedCheck
+
+@onready var vsync_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/DisplayTab/VsyncCheck
+@onready var fullscreen_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/DisplayTab/FullscreenCheck
+@onready var resolution_option: OptionButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/DisplayTab/ResolutionRow/ResolutionOption
+@onready var pc_show_fps_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/DisplayTab/PCShowFpsCheck
+
+@onready var mouse_sensitivity_slider: HSlider = $CenterContainer/Window/ContentMargin/Layout/Tabs/PCControlsTab/MouseSensitivitySlider
+
+@onready var touch_sensitivity_slider: HSlider = $CenterContainer/Window/ContentMargin/Layout/Tabs/MobileControlsTab/TouchSensitivitySlider
+@onready var buttons_opacity_slider: HSlider = $CenterContainer/Window/ContentMargin/Layout/Tabs/MobileControlsTab/ButtonsOpacitySlider
+@onready var mobile_show_fps_check: CheckButton = $CenterContainer/Window/ContentMargin/Layout/Tabs/MobileControlsTab/MobileShowFpsCheck
+
+@onready var close_button: Button = $CenterContainer/Window/ContentMargin/Layout/Header/CloseButton
+@onready var reset_button: Button = $CenterContainer/Window/ContentMargin/Layout/Footer/ResetButton
+
+var _is_mobile_platform: bool = false
 
 
 func _ready() -> void:
-
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
-	_build_interface()
+	_is_mobile_platform = _detect_mobile_platform()
+	_configure_platform_tabs()
+	_populate_resolution_options()
+	_refresh_controls()
+	_connect_signals()
 
 
-func _build_interface() -> void:
+# ==================================================
+# НАСТРОЙКА ВКЛАДОК
+# ==================================================
 
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+func _detect_mobile_platform() -> bool:
+	var main_node := get_tree().get_first_node_in_group("main")
 
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	if main_node != null:
+		return bool(main_node.get("is_mobile_platform"))
 
-	window = Control.new()
-	window.custom_minimum_size = Vector2(908, 520)
-	center.add_child(window)
+	return (
+		OS.has_feature("mobile")
+		or OS.has_feature("web_android")
+		or OS.has_feature("web_ios")
+		or OS.has_feature("linuxbsd")
+	)
 
 
-	# ФОН
+func _configure_platform_tabs() -> void:
+	display_tab.visible = not _is_mobile_platform
+	pc_controls_tab.visible = not _is_mobile_platform
+	mobile_controls_tab.visible = _is_mobile_platform
 
-	var background := TextureRect.new()
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	# Меняем только подписи вкладок; сами узлы уже находятся в сцене.
+	_set_tab_title(audio_tab, "Звук")
+	_set_tab_title(mobile_controls_tab, "Мобильное управление")
 
-	if ResourceLoader.exists(BACKGROUND_PATH):
-		background.texture = load(BACKGROUND_PATH)
+	if _is_mobile_platform:
+		_set_tab_title(mobile_controls_tab, "Управление")
 	else:
-		push_warning("Settings: Background.png не найден.")
-
-	window.add_child(background)
-
-
-	# КОНТЕНТ
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	margin.add_theme_constant_override("margin_left", 75)
-	margin.add_theme_constant_override("margin_right", 75)
-	margin.add_theme_constant_override("margin_top", 35)
-	margin.add_theme_constant_override("margin_bottom", 30)
-
-	window.add_child(margin)
+		_set_tab_title(display_tab, "Экран")
+		_set_tab_title(pc_controls_tab, "Управление")
 
 
-	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 10)
-	margin.add_child(layout)
+func _set_tab_title(tab: Control, title: String) -> void:
+	var tab_index := tabs.get_tab_idx_from_control(tab)
+	if tab_index >= 0:
+		tabs.set_tab_title(tab_index, title)
 
 
-	# ЗАГОЛОВОК
+func _populate_resolution_options() -> void:
+	resolution_option.clear()
 
-	var header := HBoxContainer.new()
-	layout.add_child(header)
-
-	var title := Label.new()
-	title.text = "НАСТРОЙКИ"
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 28)
-	header.add_child(title)
-
-
-	var close_button := Button.new()
-	close_button.text = "X"
-	close_button.pressed.connect(_on_close_pressed)
-	header.add_child(close_button)
-
-
-	# ВКЛАДКИ
-
-	tabs = TabContainer.new()
-	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	layout.add_child(tabs)
-
-
-	# ВКЛАДКА ЗВУКА
-
-	var sound_tab := _create_tab("Звук")
-	tabs.add_child(sound_tab)
-
-	create_audio_settings(sound_tab)
-
-
-	# ВКЛАДКА ЭКРАНА — ТОЛЬКО ПК
-
-	var main := get_tree().get_first_node_in_group("main")
-	var is_mobile := false
-
-	if main != null:
-		is_mobile = main.is_mobile_platform
-
-	if not is_mobile:
-
-		var screen_tab := _create_tab("Экран")
-		tabs.add_child(screen_tab)
-
-		_create_pc_screen_settings(screen_tab)
-
-
-	# ВКЛАДКА УПРАВЛЕНИЯ
-
-	var controls_tab := _create_tab("Управление")
-	tabs.add_child(controls_tab)
-
-	if is_mobile:
-		_create_mobile_controls(controls_tab)
-	else:
-		_create_pc_controls(controls_tab)
-
-
-	# СБРОС
-
-	var footer := HBoxContainer.new()
-	footer.alignment = BoxContainer.ALIGNMENT_CENTER
-	layout.add_child(footer)
-
-	var reset_button := Button.new()
-	reset_button.text = "СБРОСИТЬ НАСТРОЙКИ"
-	reset_button.pressed.connect(_on_reset_pressed)
-	footer.add_child(reset_button)
-
-
-func _create_tab(tab_name: String) -> VBoxContainer:
-
-	var tab := VBoxContainer.new()
-	tab.name = tab_name
-	tab.add_theme_constant_override("separation", 12)
-
-	return tab
-
-
-# ==================================================
-# ОБЩИЕ НАСТРОЙКИ ЗВУКА
-# ==================================================
-
-func create_audio_settings(parent: Control) -> void:
-
-	_add_slider(
-		parent,
-		"Громкость музыки",
-		0.0,
-		100.0,
-		SettingsManager.ambient_volume * 100.0,
-		func(value: float):
-			SettingsManager.set_ambient_volume(value / 100.0)
-	)
-
-	_add_check(
-		parent,
-		"Отключить музыку",
-		SettingsManager.ambient_muted,
-		func(value: bool):
-			SettingsManager.set_ambient_muted(value)
-	)
-	_add_slider(
-		parent,
-		"Громкость звуков",
-		0.0,
-		100.0,
-		SettingsManager.sounds_volume * 100.0,
-		func(value: float):
-			SettingsManager.set_sounds_volume(value / 100.0)
-	)
-
-	_add_check(
-		parent,
-		"Отключить звуковые эффекты",
-		SettingsManager.sounds_muted,
-		func(value: bool):
-			SettingsManager.set_sounds_muted(value)
-	)
-
-
-# ==================================================
-# НАСТРОЙКИ ЭКРАНА ПК
-# ==================================================
-
-func _create_pc_screen_settings(parent: Control) -> void:
-
-	_add_check(
-		parent,
-		"Вертикальная синхронизация",
-		SettingsManager.vsync_enabled,
-		func(value: bool):
-			SettingsManager.vsync_enabled = value
-			SettingsManager.apply_display_settings()
-			SettingsManager.save_settings()
-	)
-
-
-	_add_check(
-		parent,
-		"Полноэкранный режим",
-		SettingsManager.fullscreen_enabled,
-		func(value: bool):
-			SettingsManager.fullscreen_enabled = value
-			SettingsManager.apply_display_settings()
-			SettingsManager.save_settings()
-	)
-
-
-	var resolution_row := HBoxContainer.new()
-	parent.add_child(resolution_row)
-
-	var resolution_label := Label.new()
-	resolution_label.text = "Разрешение"
-	resolution_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	resolution_row.add_child(resolution_label)
-
-	var resolution_option := OptionButton.new()
-
-	var selected_index := 0
-
-	for i in range(RESOLUTIONS.size()):
-
-		var resolution := RESOLUTIONS[i]
-
+	for resolution in RESOLUTIONS:
 		resolution_option.add_item(
 			"%d × %d" % [resolution.x, resolution.y]
 		)
 
-		if resolution == SettingsManager.resolution:
-			selected_index = i
 
+# ==================================================
+# ПРИВЯЗКА ЗНАЧЕНИЙ К SETTINGS MANAGER
+# ==================================================
+
+func _refresh_controls() -> void:
+	_set_range_value(
+		ambient_volume_slider,
+		SettingsManager.ambient_volume * 100.0
+	)
+	_set_button_value(
+		ambient_muted_check,
+		SettingsManager.ambient_muted
+	)
+
+	_set_range_value(
+		sounds_volume_slider,
+		SettingsManager.sounds_volume * 100.0
+	)
+	_set_button_value(
+		sounds_muted_check,
+		SettingsManager.sounds_muted
+	)
+
+	_set_button_value(vsync_check, SettingsManager.vsync_enabled)
+	_set_button_value(
+		fullscreen_check,
+		SettingsManager.fullscreen_enabled
+	)
+	_set_button_value(
+		pc_show_fps_check,
+		SettingsManager.pc_show_fps
+	)
+
+	_set_range_value(
+		mouse_sensitivity_slider,
+		SettingsManager.mouse_sensitivity_multiplier
+	)
+
+	_set_range_value(
+		touch_sensitivity_slider,
+		SettingsManager.touch_sensitivity_multiplier
+	)
+	_set_range_value(
+		buttons_opacity_slider,
+		SettingsManager.mobile_buttons_opacity
+	)
+	_set_button_value(
+		mobile_show_fps_check,
+		SettingsManager.mobile_show_fps
+	)
+
+	var selected_index := RESOLUTIONS.find(SettingsManager.resolution)
+	if selected_index < 0:
+		selected_index = 0
+
+	resolution_option.set_block_signals(true)
 	resolution_option.select(selected_index)
+	resolution_option.set_block_signals(false)
 
+
+func _set_range_value(slider: Range, value: float) -> void:
+	slider.set_block_signals(true)
+	slider.value = value
+	slider.set_block_signals(false)
+
+
+func _set_button_value(button: BaseButton, value: bool) -> void:
+	button.set_block_signals(true)
+	button.button_pressed = value
+	button.set_block_signals(false)
+
+
+func _connect_signals() -> void:
+	close_button.pressed.connect(_on_close_pressed)
+	reset_button.pressed.connect(_on_reset_pressed)
+
+	ambient_volume_slider.value_changed.connect(
+		_on_ambient_volume_changed
+	)
+	ambient_muted_check.toggled.connect(
+		_on_ambient_muted_toggled
+	)
+	sounds_volume_slider.value_changed.connect(
+		_on_sounds_volume_changed
+	)
+	sounds_muted_check.toggled.connect(
+		_on_sounds_muted_toggled
+	)
+
+	vsync_check.toggled.connect(_on_vsync_toggled)
+	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	resolution_option.item_selected.connect(
-		func(index: int):
+		_on_resolution_selected
+	)
+	pc_show_fps_check.toggled.connect(_on_pc_show_fps_toggled)
 
-			SettingsManager.resolution = RESOLUTIONS[index]
-
-			SettingsManager.apply_display_settings()
-			SettingsManager.save_settings()
+	mouse_sensitivity_slider.value_changed.connect(
+		_on_mouse_sensitivity_changed
 	)
 
-	resolution_row.add_child(resolution_option)
-
-
-	_add_check(
-		parent,
-		"Показывать FPS",
-		SettingsManager.pc_show_fps,
-		func(value: bool):
-			SettingsManager.pc_show_fps = value
-			SettingsManager.save_settings()
+	touch_sensitivity_slider.value_changed.connect(
+		_on_touch_sensitivity_changed
 	)
+	buttons_opacity_slider.value_changed.connect(
+		_on_buttons_opacity_changed
+	)
+	mobile_show_fps_check.toggled.connect(
+		_on_mobile_show_fps_toggled
+	)
+
+
+# ==================================================
+# ЗВУК
+# ==================================================
+
+func _on_ambient_volume_changed(value: float) -> void:
+	SettingsManager.set_ambient_volume(value / 100.0)
+
+
+func _on_ambient_muted_toggled(value: bool) -> void:
+	SettingsManager.set_ambient_muted(value)
+
+
+func _on_sounds_volume_changed(value: float) -> void:
+	SettingsManager.set_sounds_volume(value / 100.0)
+
+
+func _on_sounds_muted_toggled(value: bool) -> void:
+	SettingsManager.set_sounds_muted(value)
+
+
+# ==================================================
+# ЭКРАН
+# ==================================================
+
+func _on_vsync_toggled(value: bool) -> void:
+	SettingsManager.vsync_enabled = value
+	SettingsManager.apply_display_settings()
+	SettingsManager.save_settings()
+
+
+func _on_fullscreen_toggled(value: bool) -> void:
+	SettingsManager.fullscreen_enabled = value
+	SettingsManager.apply_display_settings()
+	SettingsManager.save_settings()
+
+
+func _on_resolution_selected(index: int) -> void:
+	if index < 0 or index >= RESOLUTIONS.size():
+		return
+
+	SettingsManager.resolution = RESOLUTIONS[index]
+	SettingsManager.apply_display_settings()
+	SettingsManager.save_settings()
+
+
+func _on_pc_show_fps_toggled(value: bool) -> void:
+	SettingsManager.pc_show_fps = value
+	SettingsManager.save_settings()
 
 
 # ==================================================
 # УПРАВЛЕНИЕ НА ПК
 # ==================================================
 
-func _create_pc_controls(parent: Control) -> void:
+func _on_mouse_sensitivity_changed(value: float) -> void:
+	SettingsManager.mouse_sensitivity_multiplier = value
+	SettingsManager.save_settings()
 
-	_add_slider(
-		parent,
-		"Чувствительность мыши",
-		0.5,
-		2.0,
-		SettingsManager.mouse_sensitivity_multiplier,
-		func(value: float):
-			SettingsManager.mouse_sensitivity_multiplier = value
-			SettingsManager.save_settings()
-	)
 
 # ==================================================
 # УПРАВЛЕНИЕ НА МОБИЛЬНОМ УСТРОЙСТВЕ
 # ==================================================
 
-func _create_mobile_controls(parent: Control) -> void:
-
-	_add_slider(
-		parent,
-		"Чувствительность камеры",
-		0.5,
-		2.0,
-		SettingsManager.touch_sensitivity_multiplier,
-		func(value: float):
-			SettingsManager.touch_sensitivity_multiplier = value
-			SettingsManager.save_settings()
-	)
+func _on_touch_sensitivity_changed(value: float) -> void:
+	SettingsManager.touch_sensitivity_multiplier = value
+	SettingsManager.save_settings()
 
 
-	_add_slider(
-		parent,
-		"Прозрачность кнопок",
-		0.1,
-		1.0,
-		SettingsManager.mobile_buttons_opacity,
-		func(value: float):
-
-			SettingsManager.mobile_buttons_opacity = value
-			SettingsManager.save_settings()
-
-			var overlay := get_tree().get_first_node_in_group(
-				"mobile_overlay"
-			) as MobileOverlay
-			
-			if overlay != null:
-				overlay.apply_buttons_opacity()
-	)
+func _on_buttons_opacity_changed(value: float) -> void:
+	SettingsManager.mobile_buttons_opacity = value
+	SettingsManager.save_settings()
+	_apply_mobile_overlay_opacity()
 
 
-	_add_check(
-		parent,
-		"Показывать FPS",
-		SettingsManager.mobile_show_fps,
-		func(value: bool):
-			SettingsManager.mobile_show_fps = value
-			SettingsManager.save_settings()
-	)
+func _on_mobile_show_fps_toggled(value: bool) -> void:
+	SettingsManager.mobile_show_fps = value
+	SettingsManager.save_settings()
+
+
+func _apply_mobile_overlay_opacity() -> void:
+	var overlay := get_tree().get_first_node_in_group(
+		"mobile_overlay"
+	) as MobileOverlay
+
+	if overlay != null:
+		overlay.apply_buttons_opacity()
 
 
 # ==================================================
-# СОЗДАНИЕ ПОЛЗУНКА
-# ==================================================
-
-func _add_slider(
-	parent: Control,
-	title_text: String,
-	minimum: float,
-	maximum: float,
-	initial_value: float,
-	callback: Callable
-) -> void:
-
-	var row := VBoxContainer.new()
-	parent.add_child(row)
-
-	var label := Label.new()
-	label.text = title_text
-	row.add_child(label)
-
-	var slider := HSlider.new()
-
-	slider.min_value = minimum
-	slider.max_value = maximum
-	slider.step = 0.05
-	slider.value = initial_value
-
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-	slider.value_changed.connect(callback)
-
-	row.add_child(slider)
-
-
-# ==================================================
-# СОЗДАНИЕ ПЕРЕКЛЮЧАТЕЛЯ
-# ==================================================
-
-func _add_check(
-	parent: Control,
-	title_text: String,
-	initial_value: bool,
-	callback: Callable
-) -> void:
-
-	var check := CheckButton.new()
-
-	check.text = title_text
-	check.button_pressed = initial_value
-
-	check.toggled.connect(callback)
-
-	parent.add_child(check)
-
-
-# ==================================================
-# ЗАКРЫТИЕ ОКНА
+# ЗАКРЫТИЕ И СБРОС
 # ==================================================
 
 func _on_close_pressed() -> void:
-
 	InterfaceManager.pop_ui()
 
 
 func _on_reset_pressed() -> void:
-
 	SettingsManager.reset_defaults()
-
+	_apply_mobile_overlay_opacity()
 	InterfaceManager.pop_ui()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-
 	if InterfaceManager.current_ui != self:
 		return
 
 	if event.is_action_pressed("ui_cancel"):
-
 		InterfaceManager.pop_ui()
-
 		get_viewport().set_input_as_handled()

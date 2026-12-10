@@ -1,11 +1,12 @@
-[gd_scene load_steps=26 format=3 uid="uid://cd10itjlumg40"]
+[gd_scene load_steps=30 format=3 uid="uid://cd10itjlumg40"]
 
 [ext_resource type="Script" uid="uid://1g3qxsriqfyu" path="res://scripts/ui/common/game_mode_ui.gd" id="1_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://c164vw8gd4vek" path="res://assets/ui/menu/GameMode/Background.png" id="1_xfwny"]
-[ext_resource type="Texture2D" uid="uid://dovgoc2y4ul0u" path="res://assets/ui/menu/GameMode/ModeButtonFocus.png" id="2_g8bhs"]
-[ext_resource type="Texture2D" uid="uid://rhwlwubcfyh3" path="res://assets/ui/menu/GameMode/ModeButtonPressed.png" id="3_k8ubt"]
-[ext_resource type="Texture2D" uid="uid://dksuy4jdvarjb" path="res://assets/ui/menu/GameMode/ModeButton.png" id="4_o8s42"]
+[ext_resource type="Texture2D" uid="uid://bnhgl1ldeltje" path="res://assets/ui/menu/GameMode/UnlimitedModeButtonPressed.png" id="3_xfwny"]
+[ext_resource type="Texture2D" uid="uid://e8kdsgnucmd2" path="res://assets/ui/menu/GameMode/UnlimitedModeButton.png" id="4_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://yym7p1mb3bxu" path="res://assets/ui/menu/GameMode/TutorialButtonPressed.png" id="5_jrl0h"]
+[ext_resource type="Texture2D" uid="uid://rcgn8b7rhawe" path="res://assets/ui/menu/GameMode/OneDayModeButtonPressed.png" id="5_k8ubt"]
+[ext_resource type="Texture2D" uid="uid://b3bguhs7qrvkw" path="res://assets/ui/menu/GameMode/OneDayModeButton.png" id="6_o8s42"]
 [ext_resource type="Texture2D" uid="uid://drjoqxi8wyb55" path="res://assets/ui/menu/GameMode/TutorialButton.png" id="6_w1ih8"]
 [ext_resource type="Texture2D" uid="uid://p72sogf3j6si" path="res://assets/ui/interactables/bed/confirm_buttonFocus.png" id="7_fopyp"]
 [ext_resource type="Texture2D" uid="uid://n1fhc4aoc2f1" path="res://assets/ui/interactables/bed/confirm_buttonPressed.png" id="8_6q5nb"]
@@ -15,13 +16,22 @@
 [ext_resource type="Texture2D" uid="uid://bthuddqloxooh" path="res://assets/ui/interactables/bed/small_buttonNormal.png" id="12_bxp1w"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knxof"]
-texture = ExtResource("2_g8bhs")
+texture = ExtResource("3_xfwny")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qyahk"]
-texture = ExtResource("3_k8ubt")
+texture = ExtResource("3_xfwny")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qx4xc"]
-texture = ExtResource("4_o8s42")
+texture = ExtResource("4_g8bhs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jrl0h"]
+texture = ExtResource("5_k8ubt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1ih8"]
+texture = ExtResource("5_k8ubt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fopyp"]
+texture = ExtResource("6_o8s42")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_masan"]
 texture = ExtResource("5_jrl0h")
@@ -103,9 +113,9 @@ offset_left = 125.0
 offset_top = -119.0
 offset_right = 280.0
 offset_bottom = 36.0
-theme_override_styles/hover = SubResource("StyleBoxTexture_knxof")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_qyahk")
-theme_override_styles/normal = SubResource("StyleBoxTexture_qx4xc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jrl0h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w1ih8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fopyp")
 
 [node name="TutorialButton" type="Button" parent="CenterContainer/Window"]
 layout_mode = 0

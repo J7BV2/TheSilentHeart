@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dovgoc2y4ul0u"
-path="res://.godot/imported/ModeButtonFocus.png-4f934d1c1602e3131217d66d8ca256f0.ctex"
+uid="uid://e8kdsgnucmd2"
+path="res://.godot/imported/UnlimitedModeButton.png-6e1a2d92e68334c1b0ddde5d65296695.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/menu/GameMode/ModeButtonFocus.png"
-dest_files=["res://.godot/imported/ModeButtonFocus.png-4f934d1c1602e3131217d66d8ca256f0.ctex"]
+source_file="res://assets/ui/menu/GameMode/UnlimitedModeButton.png"
+dest_files=["res://.godot/imported/UnlimitedModeButton.png-6e1a2d92e68334c1b0ddde5d65296695.ctex"]
 
 [params]
 

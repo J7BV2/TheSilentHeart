@@ -90,6 +90,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pf62f")
 text = "Подтвердить"
 
 [node name="CancelButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
 offset_left = 730.0
 offset_top = 430.0
 offset_right = 902.0
