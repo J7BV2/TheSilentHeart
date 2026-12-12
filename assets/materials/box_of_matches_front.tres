@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://ctbdyg600isua"]
-
-[ext_resource type="Texture2D" uid="uid://d0cv3lbh8darm" path="res://assets/textures/For_objects/box_of_matches/box_of_matches_front_diffuse.jpg" id="1_dikyu"]
-
-[resource]
-albedo_texture = ExtResource("1_dikyu")
-roughness = 0.5
