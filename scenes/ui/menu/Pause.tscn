@@ -1,0 +1,183 @@
+[gd_scene load_steps=30 format=3 uid="uid://c8cqcbgwoyi8b"]
+
+[ext_resource type="Script" uid="uid://c0kml6p0qufa4" path="res://scripts/ui/common/pause_ui.gd" id="1_j4j8f"]
+[ext_resource type="Texture2D" uid="uid://bpwhncv6ytbgy" path="res://assets/ui/menu/Pause/Label.png" id="2_48rqd"]
+[ext_resource type="Texture2D" uid="uid://p72sogf3j6si" path="res://assets/ui/interactables/bed/confirm_buttonFocus.png" id="2_viuvj"]
+[ext_resource type="Texture2D" uid="uid://n1fhc4aoc2f1" path="res://assets/ui/interactables/bed/confirm_buttonPressed.png" id="3_j4j8f"]
+[ext_resource type="Texture2D" uid="uid://c4164cebcnymr" path="res://assets/ui/interactables/chopping_log/confirm_buttonFocus.png" id="4_b8mbx"]
+[ext_resource type="Texture2D" uid="uid://crujbkmn7sts8" path="res://assets/ui/interactables/bed/confirmbutton.png" id="4_wwby5"]
+[ext_resource type="Texture2D" uid="uid://cvmekjb1t18vf" path="res://assets/ui/interactables/chopping_log/confirm_buttonPressed.png" id="5_xn80v"]
+[ext_resource type="Texture2D" uid="uid://r1c7h1x1t55m" path="res://assets/ui/interactables/chopping_log/confirm_buttonNormal.png" id="6_lkgvd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7esce"]
+texture = ExtResource("2_48rqd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4j8f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwby5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n2pq1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q23cn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fuok4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xi8sw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wvdc"]
+texture = ExtResource("4_b8mbx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdhgr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n6xy7"]
+texture = ExtResource("5_xn80v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbgd5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jqit3"]
+texture = ExtResource("6_lkgvd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xdrjm"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_48rqd"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mceoh"]
+texture = ExtResource("4_wwby5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1a4rh"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8o22i"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wk17l"]
+texture = ExtResource("4_wwby5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b8mbx"]
+texture = ExtResource("2_viuvj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xn80v"]
+texture = ExtResource("3_j4j8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkgvd"]
+texture = ExtResource("4_wwby5")
+
+[node name="Pause" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j4j8f")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="MainLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = -341.0
+offset_right = 897.0
+offset_bottom = -270.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7esce")
+
+[node name="GameModeLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = -235.0
+offset_right = 805.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 505.0
+offset_top = -123.0
+offset_right = 896.0
+offset_bottom = -51.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0wvdc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_n6xy7")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_jqit3")
+text = "Подтвердить"
+
+[node name="Settings" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 505.0
+offset_top = -17.0
+offset_right = 896.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xdrjm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_48rqd")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_mceoh")
+text = "Настройки"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 1
+offset_left = 505.0
+offset_top = 189.0
+offset_right = 896.0
+offset_bottom = 261.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1a4rh")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8o22i")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wk17l")
+text = "Выход"
+
+[node name="HelpButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 86.0
+offset_right = 895.0
+offset_bottom = 158.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_b8mbx")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xn80v")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lkgvd")
+text = "Помощь"

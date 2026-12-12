@@ -1,0 +1,150 @@
+[gd_scene load_steps=27 format=3 uid="uid://cmquaaaudmse5"]
+
+[ext_resource type="Script" uid="uid://bfwkf6b8se0w1" path="res://scripts/ui/game_inside/axe_grinder_ui.gd" id="1_cb51w"]
+[ext_resource type="Texture2D" uid="uid://ddio14olvnb4m" path="res://assets/ui/interactables/axe_grinder/Label.png" id="1_y7q5i"]
+[ext_resource type="Texture2D" uid="uid://ctym53e5eovq1" path="res://assets/ui/interactables/chopping_log/ButtonLogNull.png" id="2_cb51w"]
+[ext_resource type="Texture2D" uid="uid://cabxhemvcdign" path="res://assets/ui/interactables/chopping_log/ButtonLogNormal.png" id="3_1htxp"]
+[ext_resource type="Texture2D" uid="uid://c4164cebcnymr" path="res://assets/ui/interactables/chopping_log/confirm_buttonFocus.png" id="4_cdr3q"]
+[ext_resource type="Texture2D" uid="uid://cvmekjb1t18vf" path="res://assets/ui/interactables/chopping_log/confirm_buttonPressed.png" id="5_3fu7w"]
+[ext_resource type="Texture2D" uid="uid://r1c7h1x1t55m" path="res://assets/ui/interactables/chopping_log/confirm_buttonNormal.png" id="6_8bykj"]
+[ext_resource type="Texture2D" uid="uid://cbbrd0vnwuv8b" path="res://assets/ui/interactables/bed/small_buttonFocus.png" id="7_r7drb"]
+[ext_resource type="Texture2D" uid="uid://buhurb1ahpkgm" path="res://assets/ui/interactables/bed/small_buttonPressed.png" id="8_rbgs0"]
+[ext_resource type="Texture2D" uid="uid://bthuddqloxooh" path="res://assets/ui/interactables/bed/small_buttonNormal.png" id="9_52ptt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qd16y"]
+texture = ExtResource("1_y7q5i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ueo2i"]
+texture = ExtResource("2_cb51w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aspcb"]
+texture = ExtResource("3_1htxp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3fu7w"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8bykj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r7drb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rbgs0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_52ptt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cp8ea"]
+texture = ExtResource("4_cdr3q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xhdd7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kasaj"]
+texture = ExtResource("5_3fu7w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_swrjn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pf62f"]
+texture = ExtResource("6_8bykj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cb51w"]
+texture = ExtResource("7_r7drb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1htxp"]
+texture = ExtResource("8_rbgs0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdr3q"]
+texture = ExtResource("9_52ptt")
+
+[node name="AxeGrinder" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cb51w")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="Control" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="MainLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -261.0
+offset_top = -405.0
+offset_right = 263.0
+offset_bottom = -155.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_qd16y")
+
+[node name="Cell" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -113.0
+offset_top = -76.0
+offset_right = 115.0
+offset_bottom = 148.0
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ueo2i")
+theme_override_styles/normal = SubResource("StyleBoxTexture_aspcb")
+
+[node name="ConfirmButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -138.0
+offset_top = 287.0
+offset_right = 141.0
+offset_bottom = 349.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_3fu7w")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8bykj")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_r7drb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_rbgs0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_52ptt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cp8ea")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_xhdd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kasaj")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_swrjn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pf62f")
+text = "Подтвердить"
+
+[node name="CancelButton" type="Button" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = 730.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_cb51w")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_3fu7w")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8bykj")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_r7drb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_rbgs0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_52ptt")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_xhdd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1htxp")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_swrjn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_cdr3q")
+text = "X"
+
+[node name="LabelPromt" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -233.0
+offset_top = 175.0
+offset_right = 234.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/Window"]
+layout_mode = 0
+offset_left = -228.0
+offset_top = 385.0
+offset_right = 239.0
+offset_bottom = 458.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

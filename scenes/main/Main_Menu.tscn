@@ -1,0 +1,351 @@
+[gd_scene load_steps=35 format=3 uid="uid://dyc7w02ih3mnb"]
+
+[ext_resource type="Environment" uid="uid://dt66w20wbkija" path="res://resoursces/Test_Environment/new_environment.tres" id="1_1kppg"]
+[ext_resource type="PackedScene" uid="uid://dwiqjykcux5bf" path="res://assets/models/World/Outside/House/House_outside.glb" id="1_bvopx"]
+[ext_resource type="PackedScene" uid="uid://b46gyibxttoeu" path="res://assets/models/World/Outside/Chopping_Log/Chopping_log.glb" id="2_1kppg"]
+[ext_resource type="Material" uid="uid://bld7sf8u2jlm3" path="res://assets/materials/dark_wooden_planks.tres" id="3_iqecb"]
+[ext_resource type="PackedScene" uid="uid://dp40v8y5bk1tp" path="res://assets/models/World/Outside/Woodshed/Woodshed.glb" id="3_tq0kw"]
+[ext_resource type="Material" uid="uid://5d4132havb47" path="res://assets/materials/metal_atlas.tres" id="4_iqecb"]
+[ext_resource type="PackedScene" uid="uid://eij8v1hbicte" path="res://assets/models/World/Outside/Place/Place.glb" id="4_ng4m3"]
+[ext_resource type="PackedScene" uid="uid://c4uw7moqv0q7m" path="res://assets/models/Buttons/Play_button.glb" id="5_flt8e"]
+[ext_resource type="Material" uid="uid://dw62bivt2t2or" path="res://assets/materials/bark.tres" id="5_j8blv"]
+[ext_resource type="Material" uid="uid://mo5us47i167b" path="res://assets/materials/snow.tres" id="5_q02h8"]
+[ext_resource type="Material" uid="uid://c7v4dyh2rdj0j" path="res://assets/materials/window_outside.tres" id="6_q02h8"]
+[ext_resource type="PackedScene" uid="uid://bahpaqkx2rndi" path="res://assets/models/Buttons/Settings_button.glb" id="6_sipcu"]
+[ext_resource type="Script" uid="uid://pj6trciwp1sl" path="res://scripts/Menu_UI/Play_Button.gd" id="6_tq0kw"]
+[ext_resource type="Material" uid="uid://dros0qdsu5311" path="res://assets/materials/wood_classic.tres" id="7_6faoj"]
+[ext_resource type="PackedScene" uid="uid://ybh25pw7q8q5" path="res://assets/models/Buttons/Authors_button.glb" id="7_kbo2b"]
+[ext_resource type="Material" uid="uid://b4cay8b6bcmxh" path="res://assets/materials/icicle.tres" id="7_q02h8"]
+[ext_resource type="PackedScene" uid="uid://da4xw4iijkf5h" path="res://assets/models/Buttons/Exit_button.glb" id="8_2erfd"]
+[ext_resource type="Script" uid="uid://b5gdx1g6ydjmx" path="res://scripts/Menu_UI/Exit_Button.gd" id="9_1kppg"]
+[ext_resource type="Material" uid="uid://bejgo7xmydjn" path="res://assets/materials/veneer.tres" id="9_74b4h"]
+[ext_resource type="Animation" path="res://assets/animations/main_menuMenu_sway.tres" id="9_quena"]
+[ext_resource type="Material" uid="uid://dvy6y4x6psoiu" path="res://assets/materials/glass.tres" id="10_6faoj"]
+[ext_resource type="Material" uid="uid://22syqusupujm" path="res://assets/materials/soft_tarpaulin_atlas.tres" id="11_baykr"]
+[ext_resource type="Material" uid="uid://cefw77ryu5lpc" path="res://assets/materials/tree_atlas.tres" id="14_j8blv"]
+[ext_resource type="Material" uid="uid://k1gwna3hsonn" path="res://assets/materials/grey_planks.tres" id="15_6faoj"]
+[ext_resource type="Script" uid="uid://b8g5iw4lnhxrv" path="res://scripts/Menu_UI/Settings_Button.gd" id="21_74b4h"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ng4m3"]
+emission_shape_offset = Vector3(1, -0.2, 0)
+emission_shape = 3
+emission_box_extents = Vector3(25, 2, 25)
+spread = 25.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.5
+scale_min = 0.03
+scale_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1kppg"]
+transparency = 1
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_flt8e"]
+material = SubResource("StandardMaterial3D_1kppg")
+size = Vector2(0.08, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvopx"]
+size = Vector3(3.47327, 0.853394, 0.546997)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kppg"]
+size = Vector3(3.5601, 0.837372, 0.565186)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tq0kw"]
+size = Vector3(3.51086, 0.835205, 0.546875)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ng4m3"]
+size = Vector3(3.50888, 0.820374, 0.55426)
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:v_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ekc0u"]
+_data = {
+&"Menu_sway": ExtResource("9_quena"),
+&"RESET": SubResource("2")
+}
+
+[node name="Main_Menu" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_1kppg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.000183105, 0, 0.0172858)
+light_color = Color(0.768627, 0.847059, 0.92549, 1)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.5315, 0)
+amount = 1500
+lifetime = 15.0
+randomness = 0.5
+visibility_aabb = AABB(-13, -3, -13, 27, -15, 20)
+process_material = SubResource("ParticleProcessMaterial_ng4m3")
+draw_pass_1 = SubResource("QuadMesh_flt8e")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="House_outside" parent="Node3D" instance=ExtResource("1_bvopx")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.05745, 7.88879, -3.71198)
+
+[node name="Door" parent="Node3D/House_outside/House" index="0"]
+surface_material_override/0 = ExtResource("3_iqecb")
+surface_material_override/1 = ExtResource("4_iqecb")
+
+[node name="Roof" parent="Node3D/House_outside/House" index="1"]
+surface_material_override/0 = ExtResource("3_iqecb")
+surface_material_override/1 = ExtResource("7_6faoj")
+surface_material_override/2 = ExtResource("4_iqecb")
+
+[node name="Snow_on_roof" parent="Node3D/House_outside/House" index="2"]
+surface_material_override/0 = ExtResource("5_q02h8")
+surface_material_override/1 = ExtResource("7_q02h8")
+
+[node name="Stairs" parent="Node3D/House_outside/House" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0973899, -0.544469, 1.44317)
+surface_material_override/0 = ExtResource("5_j8blv")
+
+[node name="Walls_&_windows" parent="Node3D/House_outside/House" index="4"]
+surface_material_override/0 = ExtResource("6_q02h8")
+surface_material_override/2 = ExtResource("3_iqecb")
+surface_material_override/3 = ExtResource("7_6faoj")
+surface_material_override/4 = ExtResource("10_6faoj")
+
+[node name="Chopping_log2" parent="Node3D" instance=ExtResource("2_1kppg")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5.68146, 7.49085, -3.53913)
+
+[node name="Chopping_log" parent="Node3D/Chopping_log2" index="0"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Woodshed" parent="Node3D" instance=ExtResource("3_tq0kw")]
+transform = Transform3D(-8.74228e-08, 0, 2, 0, 2, 0, -2, 0, -8.74228e-08, 2.14643, 7.9097, -6.90341)
+
+[node name="Woodshed" parent="Node3D/Woodshed" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0667676)
+
+[node name="Log1" parent="Node3D/Woodshed/Woodshed" index="0"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log2" parent="Node3D/Woodshed/Woodshed" index="1"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log3" parent="Node3D/Woodshed/Woodshed" index="2"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log4" parent="Node3D/Woodshed/Woodshed" index="3"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log5" parent="Node3D/Woodshed/Woodshed" index="4"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log6" parent="Node3D/Woodshed/Woodshed" index="5"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log7" parent="Node3D/Woodshed/Woodshed" index="6"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log8" parent="Node3D/Woodshed/Woodshed" index="7"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log9" parent="Node3D/Woodshed/Woodshed" index="8"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log10" parent="Node3D/Woodshed/Woodshed" index="9"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log11" parent="Node3D/Woodshed/Woodshed" index="10"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log12" parent="Node3D/Woodshed/Woodshed" index="11"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log13" parent="Node3D/Woodshed/Woodshed" index="12"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log14" parent="Node3D/Woodshed/Woodshed" index="13"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log15" parent="Node3D/Woodshed/Woodshed" index="14"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log16" parent="Node3D/Woodshed/Woodshed" index="15"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log17" parent="Node3D/Woodshed/Woodshed" index="16"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log18" parent="Node3D/Woodshed/Woodshed" index="17"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log19" parent="Node3D/Woodshed/Woodshed" index="18"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log20" parent="Node3D/Woodshed/Woodshed" index="19"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log21" parent="Node3D/Woodshed/Woodshed" index="20"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log22" parent="Node3D/Woodshed/Woodshed" index="21"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log23" parent="Node3D/Woodshed/Woodshed" index="22"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log24" parent="Node3D/Woodshed/Woodshed" index="23"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log25" parent="Node3D/Woodshed/Woodshed" index="24"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log26" parent="Node3D/Woodshed/Woodshed" index="25"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Log27" parent="Node3D/Woodshed/Woodshed" index="26"]
+surface_material_override/0 = ExtResource("5_j8blv")
+surface_material_override/1 = ExtResource("9_74b4h")
+
+[node name="Woodshed_carcase" parent="Node3D/Woodshed/Woodshed" index="27"]
+surface_material_override/0 = ExtResource("11_baykr")
+surface_material_override/1 = ExtResource("7_6faoj")
+
+[node name="Place" parent="Node3D" instance=ExtResource("4_ng4m3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.270152, 8.01556, -0.780029)
+
+[node name="Place" parent="Node3D/Place/Ground" index="0"]
+surface_material_override/0 = ExtResource("5_q02h8")
+
+[node name="Trees" parent="Node3D/Place/Ground" index="1"]
+transform = Transform3D(0.149465, 0.0326758, -0.23596, -0.0283826, 0.27902, 0.0206603, 0.236515, 0.012834, 0.151594, 0.00989072, -5.17129, 0.165822)
+surface_material_override/0 = ExtResource("14_j8blv")
+
+[node name="Buttons 3D" type="Node3D" parent="."]
+
+[node name="Play_button2" parent="Buttons 3D" instance=ExtResource("5_flt8e")]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.25446, 9.92447, -3.45505)
+
+[node name="Play_button" parent="Buttons 3D/Play_button2" index="0"]
+transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, -0.125803, 0, 0)
+surface_material_override/0 = ExtResource("15_6faoj")
+
+[node name="Area3D" type="Area3D" parent="Buttons 3D/Play_button2"]
+script = ExtResource("6_tq0kw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buttons 3D/Play_button2/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.149475, 0.03302, -0.226501)
+shape = SubResource("BoxShape3D_bvopx")
+
+[node name="Settings_button2" parent="Buttons 3D" instance=ExtResource("6_sipcu")]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.254, 9.44595, -3.36975)
+
+[node name="Settings_button" parent="Buttons 3D/Settings_button2" index="0"]
+transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, 0.0546765, 0, 0)
+surface_material_override/0 = ExtResource("15_6faoj")
+
+[node name="Area3D" type="Area3D" parent="Buttons 3D/Settings_button2"]
+script = ExtResource("21_74b4h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buttons 3D/Settings_button2/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0403366, -0.0242767, -0.217407)
+shape = SubResource("BoxShape3D_1kppg")
+
+[node name="Authors_button2" parent="Buttons 3D" instance=ExtResource("7_kbo2b")]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.254, 8.95578, -3.41526)
+
+[node name="Authors_button" parent="Buttons 3D/Authors_button2" index="0"]
+transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, -0.025878, 0, 0)
+surface_material_override/0 = ExtResource("15_6faoj")
+
+[node name="Area3D" type="Area3D" parent="Buttons 3D/Authors_button2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buttons 3D/Authors_button2/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0707397, 0.0379639, -0.226563)
+shape = SubResource("BoxShape3D_tq0kw")
+
+[node name="Exit_button2" parent="Buttons 3D" instance=ExtResource("8_2erfd")]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 1.254, 8.50074, -3.33107)
+
+[node name="Exit_button" parent="Buttons 3D/Exit_button2" index="0"]
+transform = Transform3D(-1.22392e-07, 0, -2.8, 0, 2.8, 0, 2.8, 0, -1.22392e-07, 0.135786, 0, 0)
+surface_material_override/0 = ExtResource("15_6faoj")
+
+[node name="Area3D" type="Area3D" parent="Buttons 3D/Exit_button2"]
+script = ExtResource("9_1kppg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buttons 3D/Exit_button2/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.078598, 0.030365, -0.22287)
+shape = SubResource("BoxShape3D_ng4m3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.446198, 0, 0.894934, 0, 1, 0, -0.894934, 0, 0.446198, 6.89785, 8.36624, -2.21636)
+current = true
+fov = 55.0
+
+[node name="Menu_sway" type="AnimationPlayer" parent="Camera3D"]
+libraries = {
+&"": SubResource("AnimationLibrary_ekc0u")
+}
+autoplay = "Menu_sway"
+
+[editable path="Node3D/House_outside"]
+[editable path="Node3D/Chopping_log2"]
+[editable path="Node3D/Woodshed"]
+[editable path="Node3D/Place"]
+[editable path="Buttons 3D/Play_button2"]
+[editable path="Buttons 3D/Settings_button2"]
+[editable path="Buttons 3D/Authors_button2"]
+[editable path="Buttons 3D/Exit_button2"]

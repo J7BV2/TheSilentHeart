@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelMusicConfig" load_steps=4 format=3 uid="uid://bux0n8g0ncapk"]
+
+[ext_resource type="AudioStream" uid="uid://diowmhm18w11m" path="res://assets/audio/ambient/wind_inside_1.ogg" id="1_doprv"]
+[ext_resource type="Script" uid="uid://du1bgxrcr2flp" path="res://scripts/audio/LevelMusicConfig.gd" id="1_sxt7v"]
+[ext_resource type="AudioStream" uid="uid://ddremq4qyf8e4" path="res://assets/audio/ambient/wind_outside_1.ogg" id="2_hexnf"]
+
+[resource]
+script = ExtResource("1_sxt7v")
+main_menu_music = ExtResource("2_hexnf")
+house_inside_music = ExtResource("1_doprv")
+house_outside_music = ExtResource("2_hexnf")
+music_fade_duration = 2.0
+metadata/_custom_type_script = "uid://du1bgxrcr2flp"
