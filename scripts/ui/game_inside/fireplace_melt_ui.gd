@@ -514,12 +514,19 @@ func _on_confirm_pressed() -> void:
 	# Подготавливаем универсальное действие.
 	var action_payload := {
 		"text": "Розжиг",
+
 		"duration": 10.0,
+
 		"minutes_to_advance": time_cost,
 
 		"start_fire_after_action": ignition_success,
+
 		"fire_duration_minutes": 40,
-		
+
+		"success_hint": "Огонь удалось развести!",
+
+		"failure_hint": "Не удалось развести огонь. Попробуйте ещё раз.",
+
 		"start_sound": &"fireplace_ignition_sound"
 	}
 

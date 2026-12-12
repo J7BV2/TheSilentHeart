@@ -1,9 +1,17 @@
 extends CanvasLayer
 
-var current_ui: Control = null
+const HINT_SCENE: PackedScene = preload(
+	"res://scenes/ui/player/Hint.tscn"
+)
+
+var hint_view: HintToast
+
+var pending_hints: Array[Dictionary] = []
 var ui_stack: Array[Control] = []
+
 var was_paused_before_ui: bool = false
 var prompt_label: Label = null
+var current_ui: Control = null
 
 var blur_overlay: ColorRect
 
@@ -39,6 +47,12 @@ func _ready() -> void:
 	blur_overlay.visible = false
 
 	add_child(blur_overlay)
+
+	hint_view = HINT_SCENE.instantiate() as HintToast
+
+	add_child(hint_view)
+
+	ui_closed.connect(_flush_hint_queue)
 
 
 func open_ui(scene: PackedScene, payload: Variant = null) -> void:
@@ -181,3 +195,51 @@ func pop_ui(
 	current_ui = null
 
 	close_ui(restore_mouse_capture)
+
+
+# --------------------------------------------------
+# ПОКАЗ ПОДСКАЗКИ
+# --------------------------------------------------
+
+func show_hint(
+	message: String,
+	duration: float = 3.5
+) -> void:
+
+	if message.strip_edges().is_empty():
+		return
+
+	var request := {
+		"message": message,
+		"duration": duration
+	}
+
+	# Не показываем подсказки поверх игровых окон.
+	# Сохраняем их до закрытия интерфейса.
+
+	if is_instance_valid(current_ui):
+
+		pending_hints.append(request)
+
+		return
+
+	hint_view.show_hint(message, duration)
+
+
+# --------------------------------------------------
+# ОЧЕРЕДЬ ПОДСКАЗОК
+# --------------------------------------------------
+
+func _flush_hint_queue() -> void:
+
+	if is_instance_valid(current_ui):
+		return
+
+	for request in pending_hints:
+
+		hint_view.show_hint(
+			str(request["message"]),
+			float(request["duration"])
+		)
+
+	pending_hints.clear()

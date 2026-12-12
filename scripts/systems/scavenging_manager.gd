@@ -358,10 +358,14 @@ func finish_expedition() -> void:
 
 	print("[ScavengingManager] Поход завершён.")
 
-	for message in expedition_messages:
-		print(message)
+	var summary := _build_expedition_summary()
 
 	cancel_expedition()
+
+	InterfaceManager.show_hint(
+		summary,
+		6.0
+	)
 
 
 # --------------------------------------------------
@@ -393,3 +397,24 @@ func cancel_expedition() -> void:
 func _exit_tree() -> void:
 
 	cancel_expedition()
+
+
+func _build_expedition_summary() -> String:
+
+	var found_messages: Array[String] = []
+
+	for message in expedition_messages:
+
+		if message == "Ничего не найдено.":
+			continue
+
+		found_messages.append(message)
+
+	if found_messages.is_empty():
+
+		return "За эту ходку ничего не найдено."
+
+	return (
+		"Результаты похода:\n"
+		+ "\n".join(found_messages)
+	)

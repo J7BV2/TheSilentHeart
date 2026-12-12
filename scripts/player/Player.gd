@@ -33,6 +33,14 @@ func _ready() -> void:
 	inventory_hud.setup(inventory)
 	
 	health_points.setup(health_component)
+	
+	health_component.freezing_started.connect(
+		_on_freezing_started
+	)
+
+	health_component.cold_time_warning.connect(
+		_on_cold_time_warning
+	)
 
 	inventory_hud.drop_requested.connect(
 		item_dropper.drop_selected_item
@@ -158,3 +166,34 @@ func _open_tutorial() -> void:
 	InterfaceManager.push_ui(
 		TUTORIAL_SCENE
 	)
+
+
+func _on_freezing_started() -> void:
+
+	InterfaceManager.show_hint(
+		"Вы замерзаете. Нужно найти тепло!",
+		4.0
+	)
+
+
+func _on_cold_time_warning(minutes_left: int) -> void:
+
+	var message := ""
+
+	match minutes_left:
+
+		15:
+			message = "Без тепла мне осталось около 15 минут."
+
+		10:
+			message = "Больше 10 минут я не продержусь без тепла!"
+
+		5:
+			message = "Осталось около 5 минут. Нужно срочно согреться!"
+
+	if not message.is_empty():
+
+		InterfaceManager.show_hint(
+			message,
+			4.0
+		)

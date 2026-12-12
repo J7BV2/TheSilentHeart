@@ -34,6 +34,8 @@ var start_sound: StringName = &""
 ) as ColorRect
 
 var completion_callback: Callable = Callable()
+var success_hint: String = ""
+var failure_hint: String = ""
 
 
 func _ready() -> void:
@@ -85,6 +87,14 @@ func setup(payload: Variant) -> void:
 		
 		start_sound = StringName(
 			payload.get("start_sound", "")
+		)
+		
+		success_hint = str(
+			payload.get("success_hint", "")
+		)
+
+		failure_hint = str(
+			payload.get("failure_hint", "")
 		)
 
 		# В обычных действиях оставляем старый интерфейс.
@@ -309,6 +319,12 @@ func _start_action() -> void:
 			fire_duration_minutes
 		)
 
+	var result_hint := (
+			success_hint
+			if start_fire_after_action
+			else failure_hint
+		)
+
 	if completion_callback.is_valid():
 		completion_callback.call()
 
@@ -320,6 +336,13 @@ func _start_action() -> void:
 	if InterfaceManager.current_ui == self:
 
 		InterfaceManager.close_ui()
+		
+	if not result_hint.is_empty():
+
+		InterfaceManager.show_hint(
+			result_hint,
+			4.0
+		)
 
 
 # Постепенное продвижение игровых часов.

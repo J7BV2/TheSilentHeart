@@ -7,8 +7,9 @@ signal health_changed(
 	processed_minutes: int
 )
 
+signal freezing_started
+signal cold_time_warning(minutes_left: int)
 signal died
-
 
 const MAX_HEALTH := 100.0
 
@@ -27,6 +28,9 @@ var is_dead: bool = false
 var batch_start_health: float = MAX_HEALTH
 var batch_minutes: int = 0
 var expedition_protection: bool = false
+
+var freezing_episode_active := false
+var warned_thresholds: Array[int] = []
 
 
 func _ready() -> void:
@@ -73,16 +77,16 @@ func _get_location_id() -> StringName:
 # Обработка одной игровой минуты.
 func _on_minute_processed(heat_percent: int) -> void:
 
-	if expedition_protection:
-		return
-
 	if batch_minutes == 0:
 		batch_start_health = current_health
 
 	batch_minutes += 1
 
-	if is_dead:
+	if is_dead or expedition_protection:
 		return
+
+	var damage_per_minute := 0.0
+	var healing := 0.0
 
 	var location_id := _get_location_id()
 
@@ -90,26 +94,32 @@ func _on_minute_processed(heat_percent: int) -> void:
 
 		&"game_outside":
 
-			_change_health(
-				-OUTSIDE_DRAIN_PER_MINUTE
-			)
+			damage_per_minute = OUTSIDE_DRAIN_PER_MINUTE
 
 		&"game_house":
 
 			if heat_percent > 0:
 
-				var healing := (
+				healing = (
 					MAX_HEAL_PER_MINUTE
 					* float(heat_percent) / 100.0
 				)
 
-				_change_health(healing)
-
 			else:
 
-				_change_health(
-					-HOUSE_COLD_DRAIN_PER_MINUTE
-				)
+				damage_per_minute = HOUSE_COLD_DRAIN_PER_MINUTE
+
+	if damage_per_minute > 0.0:
+
+		_apply_cold_damage(damage_per_minute)
+
+	else:
+
+		freezing_episode_active = false
+		warned_thresholds.clear()
+
+		if healing > 0.0:
+			_change_health(healing)
 
 
 # Изменение HP.
@@ -164,6 +174,9 @@ func reset_for_new_game() -> void:
 	batch_minutes = 0
 	batch_start_health = MAX_HEALTH
 
+	freezing_episode_active = false
+	warned_thresholds.clear()
+
 	health_changed.emit(
 		current_health,
 		previous,
@@ -186,3 +199,63 @@ func set_expedition_protection(enabled: bool) -> void:
 
 	batch_minutes = 0
 	batch_start_health = current_health
+
+
+# --------------------------------------------------
+# НАЧАЛО ЗАМЕРЗАНИЯ
+# --------------------------------------------------
+
+func _apply_cold_damage(rate: float) -> void:
+
+	if not freezing_episode_active:
+
+		freezing_episode_active = true
+
+		warned_thresholds.clear()
+
+		freezing_started.emit()
+
+	_change_health(-rate)
+
+	if not is_dead:
+		_check_cold_time_warning(rate)
+
+
+# --------------------------------------------------
+# ПРЕДУПРЕЖДЕНИЯ О ВРЕМЕНИ ДО ЗАМЕРЗАНИЯ
+# --------------------------------------------------
+
+func _check_cold_time_warning(rate: float) -> void:
+
+	var minutes_left := ceili(
+		current_health / rate
+	)
+
+	var warning := 0
+
+	if minutes_left <= 5 and not warned_thresholds.has(5):
+
+		warning = 5
+
+	elif minutes_left <= 10 and not warned_thresholds.has(10):
+
+		warning = 10
+
+	elif minutes_left <= 15 and not warned_thresholds.has(15):
+
+		warning = 15
+
+	if warning == 0:
+		return
+
+	# Если персонаж уже близок к смерти,
+	# не показываем несколько устаревших предупреждений.
+
+	for threshold in [15, 10, 5]:
+
+		if threshold >= warning:
+
+			if not warned_thresholds.has(threshold):
+				warned_thresholds.append(threshold)
+
+	cold_time_warning.emit(warning)
