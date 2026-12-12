@@ -12,6 +12,10 @@ const GAME_MODE_SCENE: PackedScene = preload(
 	"res://scenes/ui/menu/GameMode.tscn"
 )
 
+const AUTHORS_SCENE: PackedScene = preload(
+	"res://scenes/ui/menu/Authors.tscn"
+)
+
 @export_group("Audio")
 
 @export var music_config: LevelMusicConfig
@@ -107,6 +111,26 @@ func open_settings() -> void:
 		InterfaceManager.open_ui(
 			preload("res://scenes/ui/menu/Settings.tscn")
 		)
+
+
+# --------------------------------------------------
+# ОТКРЫТИЕ АВТОРОВ
+# --------------------------------------------------
+
+func open_authors() -> void:
+
+	if is_instance_valid(InterfaceManager.current_ui):
+
+		InterfaceManager.push_ui(
+			AUTHORS_SCENE
+		)
+
+	else:
+
+		InterfaceManager.open_ui(
+			AUTHORS_SCENE
+		)
+
 
 func start_game(
 	selected_mode: StringName = &"one_day",

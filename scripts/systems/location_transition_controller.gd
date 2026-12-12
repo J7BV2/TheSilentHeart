@@ -8,6 +8,10 @@ var fade_to_black_duration: float = 0.7
 @export_range(0.05, 3.0, 0.05)
 var fade_from_black_duration: float = 0.8
 
+@export_range(0.5, 5.0, 0.1)
+var startup_fade_duration: float = 2.0
+
+@export var fade_from_black_on_start: bool = true
 
 @onready var black_overlay: ColorRect = $BlackOverlay
 
@@ -19,16 +23,15 @@ var fade_from_black_duration: float = 0.8
 	get_node("../Player/ControlLock") as PlayerControlLock
 )
 
-
 var is_transitioning: bool = false
 
 
 func _ready() -> void:
 
-	# Слой должен работать независимо от состояния паузы.
+	# Слой работает независимо от паузы.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-	# Размещаем затемнение поверх всех игровых слоёв.
+	# Поверх всех игровых слоёв.
 	layer = 100
 
 	black_overlay.set_anchors_and_offsets_preset(
@@ -37,13 +40,25 @@ func _ready() -> void:
 
 	black_overlay.color = Color.BLACK
 
-	# Изначально экран полностью прозрачен.
-	black_overlay.modulate = Color(1, 1, 1, 0)
-
-	black_overlay.visible = false
-
-	# Экран блокирует ввод, пока переход активен.
+	# Блокируем нажатия во время перехода.
 	black_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	if fade_from_black_on_start:
+
+		# Начинаем с полностью чёрного экрана.
+		black_overlay.modulate = Color(1, 1, 1, 1)
+
+		black_overlay.visible = true
+
+		# Запускаем появление мира после инициализации GameSession.
+		call_deferred("_play_start_fade")
+
+	else:
+
+		# Обычный режим работы переходов.
+		black_overlay.modulate = Color(1, 1, 1, 0)
+
+		black_overlay.visible = false
 
 
 # Главная функция перехода.
@@ -165,3 +180,44 @@ func _animate_overlay(
 	if is_zero_approx(target_alpha):
 
 		black_overlay.visible = false
+
+
+# --------------------------------------------------
+# СТАРТОВЫЙ ПЕРЕХОД В ИГРУ
+# --------------------------------------------------
+
+func _play_start_fade() -> void:
+
+	if is_transitioning:
+		return
+
+	if not is_instance_valid(player_control_lock):
+		push_error(
+			"LocationTransition: PlayerControlLock не найден!"
+		)
+		return
+
+	is_transitioning = true
+
+	# Запоминаем состояние управления.
+	var was_locked := player_control_lock.is_locked
+
+	# Блокируем управление игроком.
+	player_control_lock.lock_controls()
+
+	AudioManager.set_transition_ducked(true)
+
+	# Постепенно показываем игровой мир.
+	await _animate_overlay(
+		0.0,
+		startup_fade_duration
+	)
+
+	# Возвращаем управление.
+	if not was_locked:
+
+		player_control_lock.unlock_controls()
+
+	AudioManager.set_transition_ducked(false)
+
+	is_transitioning = false

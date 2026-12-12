@@ -96,7 +96,7 @@ music_track = 1
 environment = ExtResource("1_j54u8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0)
+transform = Transform3D(0.807135, 0.201917, -0.554763, 1.77636e-15, 0.939693, 0.34202, 0.590366, -0.276056, 0.758459, 0, 0, 0)
 light_color = Color(0.768627, 0.847059, 0.92549, 1)
 light_energy = 0.85
 shadow_enabled = true
