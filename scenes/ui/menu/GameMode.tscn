@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://cd10itjlumg40"]
+[gd_scene load_steps=61 format=3 uid="uid://cd10itjlumg40"]
 
 [ext_resource type="Script" uid="uid://1g3qxsriqfyu" path="res://scripts/ui/common/game_mode_ui.gd" id="1_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://c164vw8gd4vek" path="res://assets/ui/menu/GameMode/Background.png" id="1_xfwny"]
@@ -26,7 +26,8 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qiine"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1tkyn"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ojud1"]
+texture = ExtResource("3_xfwny")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knxof"]
 
@@ -42,6 +43,9 @@ texture = ExtResource("3_xfwny")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qx4xc"]
 texture = ExtResource("4_g8bhs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1tkyn"]
+texture = ExtResource("5_k8ubt")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_odd2b"]
 
@@ -65,7 +69,8 @@ texture = ExtResource("6_o8s42")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ekhog"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ojud1"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dh5yc"]
+texture = ExtResource("5_jrl0h")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cbhrs"]
 
@@ -166,7 +171,7 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_rq8jw")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_78sd7")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_tpt53")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_qiine")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_1tkyn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ojud1")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_knxof")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qyahk")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_qqvhy")
@@ -202,7 +207,7 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_2jqk0")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_uyvt0")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_n5mre")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_ekhog")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ojud1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_dh5yc")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_cbhrs")
 theme_override_styles/hover = SubResource("StyleBoxTexture_masan")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_d1f4t")

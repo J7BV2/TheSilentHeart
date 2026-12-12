@@ -41,10 +41,12 @@ texture = ExtResource("4_e2wkv")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kcx06"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mntcu"]
+texture = ExtResource("6_e2wkv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2b1ml"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_odoe2"]
+texture = ExtResource("6_e2wkv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cwa3y"]
 
