@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://c8cqcbgwoyi8b"]
+[gd_scene load_steps=30 format=3 uid="uid://c8cqcbgwoyi8b"]
 
 [ext_resource type="Script" uid="uid://c0kml6p0qufa4" path="res://scripts/ui/common/pause_ui.gd" id="1_j4j8f"]
 [ext_resource type="Texture2D" uid="uid://bpwhncv6ytbgy" path="res://assets/ui/menu/Pause/Label.png" id="2_48rqd"]
@@ -12,11 +12,27 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7esce"]
 texture = ExtResource("2_48rqd")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4j8f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwby5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n2pq1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q23cn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fuok4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xi8sw"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wvdc"]
 texture = ExtResource("4_b8mbx")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdhgr"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n6xy7"]
 texture = ExtResource("5_xn80v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbgd5"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jqit3"]
 texture = ExtResource("6_lkgvd")
@@ -93,8 +109,16 @@ offset_top = -123.0
 offset_right = 896.0
 offset_bottom = -51.0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0wvdc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_n6xy7")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_jqit3")
 text = "Подтвердить"
 
@@ -105,8 +129,16 @@ offset_top = -17.0
 offset_right = 896.0
 offset_bottom = 55.0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xdrjm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_48rqd")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_mceoh")
 text = "Настройки"
 
@@ -117,8 +149,16 @@ offset_top = 189.0
 offset_right = 896.0
 offset_bottom = 261.0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1a4rh")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8o22i")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_wk17l")
 text = "Выход"
 
@@ -129,7 +169,15 @@ offset_top = 86.0
 offset_right = 895.0
 offset_bottom = 158.0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxTexture_j4j8f")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_wwby5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n2pq1")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q23cn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fuok4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xi8sw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_b8mbx")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_gdhgr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xn80v")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vbgd5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_lkgvd")
 text = "Помощь"

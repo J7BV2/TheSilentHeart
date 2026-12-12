@@ -1,30 +1,54 @@
-[gd_scene load_steps=30 format=3 uid="uid://cd10itjlumg40"]
+[gd_scene load_steps=60 format=3 uid="uid://cd10itjlumg40"]
 
 [ext_resource type="Script" uid="uid://1g3qxsriqfyu" path="res://scripts/ui/common/game_mode_ui.gd" id="1_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://c164vw8gd4vek" path="res://assets/ui/menu/GameMode/Background.png" id="1_xfwny"]
+[ext_resource type="Texture2D" uid="uid://sbvc250feg0o" path="res://assets/ui/menu/GameMode/UnlimitedModeButtonFocus.png" id="3_jrl0h"]
 [ext_resource type="Texture2D" uid="uid://bnhgl1ldeltje" path="res://assets/ui/menu/GameMode/UnlimitedModeButtonPressed.png" id="3_xfwny"]
 [ext_resource type="Texture2D" uid="uid://e8kdsgnucmd2" path="res://assets/ui/menu/GameMode/UnlimitedModeButton.png" id="4_g8bhs"]
 [ext_resource type="Texture2D" uid="uid://yym7p1mb3bxu" path="res://assets/ui/menu/GameMode/TutorialButtonPressed.png" id="5_jrl0h"]
 [ext_resource type="Texture2D" uid="uid://rcgn8b7rhawe" path="res://assets/ui/menu/GameMode/OneDayModeButtonPressed.png" id="5_k8ubt"]
+[ext_resource type="Texture2D" uid="uid://t8ufdlmlinc" path="res://assets/ui/menu/GameMode/OneDayModeButtonFocus.png" id="6_fopyp"]
 [ext_resource type="Texture2D" uid="uid://b3bguhs7qrvkw" path="res://assets/ui/menu/GameMode/OneDayModeButton.png" id="6_o8s42"]
 [ext_resource type="Texture2D" uid="uid://drjoqxi8wyb55" path="res://assets/ui/menu/GameMode/TutorialButton.png" id="6_w1ih8"]
 [ext_resource type="Texture2D" uid="uid://p72sogf3j6si" path="res://assets/ui/interactables/bed/confirm_buttonFocus.png" id="7_fopyp"]
 [ext_resource type="Texture2D" uid="uid://n1fhc4aoc2f1" path="res://assets/ui/interactables/bed/confirm_buttonPressed.png" id="8_6q5nb"]
 [ext_resource type="Texture2D" uid="uid://dkt0uvc1rbeua" path="res://assets/ui/interactables/bed/confirm_buttonNormal.png" id="9_b0n7v"]
+[ext_resource type="Texture2D" uid="uid://cqryq2qg2te2v" path="res://assets/ui/menu/GameMode/TutorialButtonFocus.png" id="9_w1ih8"]
 [ext_resource type="Texture2D" uid="uid://cbbrd0vnwuv8b" path="res://assets/ui/interactables/bed/small_buttonFocus.png" id="10_o8fo7"]
 [ext_resource type="Texture2D" uid="uid://buhurb1ahpkgm" path="res://assets/ui/interactables/bed/small_buttonPressed.png" id="11_f2mva"]
 [ext_resource type="Texture2D" uid="uid://bthuddqloxooh" path="res://assets/ui/interactables/bed/small_buttonNormal.png" id="12_bxp1w"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rq8jw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_78sd7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tpt53"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qiine"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1tkyn"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knxof"]
-texture = ExtResource("3_xfwny")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qyahk"]
+texture = ExtResource("3_jrl0h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qqvhy"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uv0k3"]
 texture = ExtResource("3_xfwny")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i4axc"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qx4xc"]
 texture = ExtResource("4_g8bhs")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jrl0h"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_odd2b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1lgpj"]
+texture = ExtResource("6_fopyp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v7mqi"]
 texture = ExtResource("5_k8ubt")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1ih8"]
@@ -33,25 +57,60 @@ texture = ExtResource("5_k8ubt")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fopyp"]
 texture = ExtResource("6_o8s42")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2jqk0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uyvt0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n5mre"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ekhog"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ojud1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cbhrs"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_masan"]
+texture = ExtResource("9_w1ih8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1f4t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ph0q7"]
 texture = ExtResource("5_jrl0h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1m5c"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pvf3"]
 texture = ExtResource("6_w1ih8")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rm0b5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8ubt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o8s42"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6q5nb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b0n7v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o8fo7"]
 texture = ExtResource("7_fopyp")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e37wm"]
 texture = ExtResource("7_fopyp")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2mva"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfsjx"]
 texture = ExtResource("8_6q5nb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bxp1w"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_js42e"]
 texture = ExtResource("9_b0n7v")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m8u86"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yl277"]
 texture = ExtResource("10_o8fo7")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bip0c"]
@@ -103,8 +162,16 @@ offset_left = -281.0
 offset_top = -119.0
 offset_right = -126.0
 offset_bottom = 36.0
-theme_override_styles/hover = SubResource("StyleBoxTexture_knxof")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_qyahk")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rq8jw")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_78sd7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tpt53")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_qiine")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_1tkyn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_knxof")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qyahk")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_qqvhy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uv0k3")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_i4axc")
 theme_override_styles/normal = SubResource("StyleBoxTexture_qx4xc")
 
 [node name="OnedayModeButton" type="Button" parent="CenterContainer/Window"]
@@ -113,8 +180,16 @@ offset_left = 125.0
 offset_top = -119.0
 offset_right = 280.0
 offset_bottom = 36.0
-theme_override_styles/hover = SubResource("StyleBoxTexture_jrl0h")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rq8jw")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_78sd7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tpt53")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_qiine")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_1tkyn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_odd2b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1lgpj")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_v7mqi")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_w1ih8")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_i4axc")
 theme_override_styles/normal = SubResource("StyleBoxTexture_fopyp")
 
 [node name="TutorialButton" type="Button" parent="CenterContainer/Window"]
@@ -123,7 +198,16 @@ offset_left = -97.0
 offset_top = 113.0
 offset_right = -47.0
 offset_bottom = 163.0
-theme_override_styles/pressed = SubResource("StyleBoxTexture_masan")
+theme_override_styles/focus = SubResource("StyleBoxTexture_2jqk0")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_uyvt0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n5mre")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_ekhog")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ojud1")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_cbhrs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_masan")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_d1f4t")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ph0q7")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_w1m5c")
 theme_override_styles/normal = SubResource("StyleBoxTexture_8pvf3")
 
 [node name="ConfirmButton" type="Button" parent="CenterContainer/Window"]
@@ -133,8 +217,15 @@ offset_top = 186.0
 offset_right = 126.0
 offset_bottom = 233.0
 theme_override_styles/focus = SubResource("StyleBoxTexture_rm0b5")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_k8ubt")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_o8s42")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_6q5nb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_b0n7v")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_o8fo7")
 theme_override_styles/hover = SubResource("StyleBoxTexture_e37wm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_f2mva")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_sfsjx")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_bxp1w")
 theme_override_styles/normal = SubResource("StyleBoxTexture_js42e")
 text = "Подтвердить"
 
@@ -146,6 +237,14 @@ offset_right = 902.0
 offset_bottom = 492.0
 theme_override_font_sizes/font_size = 25
 theme_override_styles/focus = SubResource("StyleBoxTexture_m8u86")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_k8ubt")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_o8s42")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_6q5nb")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_b0n7v")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_o8fo7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yl277")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_f2mva")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bip0c")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_bxp1w")
 theme_override_styles/normal = SubResource("StyleBoxTexture_60h8d")
 text = "X"

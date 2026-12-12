@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://d1d62pe3vuu4p"]
+[gd_scene load_steps=23 format=3 uid="uid://d1d62pe3vuu4p"]
 
 [ext_resource type="Script" uid="uid://coltt323j7vdr" path="res://scripts/ui/common/tutorial_ui.gd" id="1_yx8yx"]
 [ext_resource type="Texture2D" uid="uid://cbbrd0vnwuv8b" path="res://assets/ui/interactables/bed/small_buttonFocus.png" id="2_786jb"]
@@ -15,8 +15,24 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xyyw3"]
 texture = ExtResource("2_786jb")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yx8yx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eluop"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3p3ek"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ml0h"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xe0rq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_myh8m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8vddn"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wablj"]
 texture = ExtResource("3_ttq36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wyyki"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hietb"]
 texture = ExtResource("4_y61sv")
@@ -64,7 +80,7 @@ offset_left = -421.0
 offset_top = -175.0
 offset_right = -125.0
 offset_bottom = 79.0
-theme_override_constants/separation = 19
+theme_override_constants/separation = 22
 
 [node name="IntroductionButton" type="Button" parent="CenterContainer/Window/SectionList"]
 layout_mode = 2
@@ -111,6 +127,14 @@ offset_right = 902.0
 offset_bottom = 492.0
 theme_override_font_sizes/font_size = 25
 theme_override_styles/focus = SubResource("StyleBoxTexture_xyyw3")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_yx8yx")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_eluop")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3p3ek")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_0ml0h")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xe0rq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_myh8m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_8vddn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wablj")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_wyyki")
 theme_override_styles/normal = SubResource("StyleBoxTexture_hietb")
 text = "X"
